@@ -186,7 +186,10 @@
 .hctb{display:flex;justify-content:flex-end;gap:4px;margin:-4px 0 2px}
 .card.hero.hlbl-off #ovCurve svg text[style*="paint-order"]{display:none}
 .card.hero.hfull{position:fixed!important;inset:var(--cft,16px) 14px 14px 14px!important;z-index:9000;overflow:auto!important;max-height:none!important}
-.card.hero.hfull #ovCurve svg{width:100%!important;height:auto!important;max-height:calc(100vh - 140px)!important}
+.card.hero.hfull #ovCurve svg{width:100%!important;height:auto!important;max-height:none!important}
+.card.hero.hfull{overflow:hidden!important}html:has(.card.hero.hfull),body:has(.card.hero.hfull){overflow:hidden!important}
+.card.hero.hlbl-off #ovCurve svg .hlb{display:none}
+.hctb .hco.on{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 <style>
 :root{
@@ -790,7 +793,7 @@ html[data-theme=light] .wa-bub{background:#d9fdd3;color:#111b21}
 /* v9: size-wise 12-column overview grid */
 .ovg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:stretch}
 .ovg>*{min-width:0;margin:0!important}
-.ovg>.sp3{grid-column:span 3}.ovg>.sp4{grid-column:span 4}.ovg>.sp5{grid-column:span 5}.ovg>.sp6{grid-column:span 6}.ovg>.sp8{grid-column:span 8}.ovg>.sp9{grid-column:span 9}.ovg>.sp12{grid-column:span 12}
+.ovg>.sp3{grid-column:span 3}.ovg>.sp4{grid-column:span 4}.ovg>.sp5{grid-column:span 5}.ovg>.sp6{grid-column:span 6}.ovg>.sp7{grid-column:span 7}.ovg>.sp8{grid-column:span 8}.ovg>.sp9{grid-column:span 9}.ovg>.sp12{grid-column:span 12}
 #page-overview .ovg .tbl-wrap{max-height:190px}
 #page-overview .ovg .card{overflow:hidden}
 #page-overview .ovg .cal .ch{font-size:9.5px;padding:0}
@@ -870,7 +873,7 @@ body.clean #mxExitClean{display:block}
 /* v15 responsive overview: when the screen is narrow (e.g. laptop at 100%), use fewer cards per row so nothing needs side-scroll */
 .ovg{container-type:inline-size;container-name:ovg}
 @container ovg (max-width:1300px){
- .ovg>.sp3,.ovg>.sp4,.ovg>.sp5{grid-column:span 6}.ovg>.sp8,.ovg>.sp9,.ovg>.fs-mini{grid-column:span 12}
+ .ovg>.sp3,.ovg>.sp4,.ovg>.sp5,.ovg>.sp7{grid-column:span 6}.ovg>.sp8,.ovg>.sp9,.ovg>.fs-mini{grid-column:span 12}
 }
 @container ovg (max-width:1000px){.ovg>*{grid-column:span 12!important}}
 #page-people .tbl th,#page-people .tbl td{padding-left:6px;padding-right:6px}
@@ -1040,6 +1043,12 @@ html[data-theme="dark"]{--vlp:#4ADE80;--vln:#F87171}
 #page-overview .dd-t .chip{white-space:nowrap}
 .wa-ctl.wa-top{flex-wrap:nowrap!important;gap:10px}
 .wa-ctl.wa-top select,.wa-ctl.wa-top .sel{min-width:0;max-width:170px}
+/* Nov-2026: With % / No % never wraps; broker dropdown (Select all / Clear / Done) */
+.wa-ctl.wa-top .seg{flex:none}
+.wa-ctl.wa-top .seg button{white-space:nowrap}
+.wa-ctl .wa-lbl{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.wa-brms>button{height:36px;min-width:150px;max-width:220px;font-size:13px;color:var(--text)}
+.wa-brms .ms-pop{width:220px;top:40px}
 #page-index .ix-sum{margin:2px 0 10px}
 #page-index .ix-sum .lead{font-size:13px;margin:0 0 6px;color:var(--text)}
 /* v17 no horizontal scroll, full menu, equal panels */
@@ -1066,6 +1075,25 @@ body .mx-mega{max-height:calc(100vh - 80px)}
 #page-people .tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}
 #page-people .tbl th:first-child{position:sticky;left:0;z-index:3}
 .page .card-h h2{font-size:14px}
+/* Nov-2026: Capital utilization (transposed) + Net P&L split with % */
+#ovCUt{max-width:100%}
+#ovCUt .cut{width:100%;table-layout:fixed;font-size:12px;border-collapse:collapse}
+#ovCUt .cut th,#ovCUt .cut td{padding:7px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line)}
+#ovCUt .cut th{font-size:11px;font-weight:600;color:var(--muted);text-align:right}
+#ovCUt .cut th:first-child,#ovCUt .cut td:first-child{text-align:left;width:28%}
+#ovCUt .cut td{text-align:right;font-variant-numeric:tabular-nums}
+#ovCUt .cut td.tot,#ovCUt .cut th.tot{font-weight:700}
+#ovCUt .cut tr.up td{border-bottom:0}
+#ovCUt .cub{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+#ovCUt .cub h4{margin:0;font-size:12px;font-weight:600;color:var(--muted)}
+#ovCUt .cbr{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:12px}
+#ovCUt .cbt{position:relative;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+#ovCUt .cbt i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+#ovCUt .cbv{font-weight:700;min-width:62px;text-align:right;white-space:nowrap}
+#ovCUt .warn-b{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;background:rgba(220,53,69,.12);color:var(--loss)}
+#ovPLD .split{height:16px;border-radius:8px;min-width:120px}
+#ovPLD .split i{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;font-style:normal;overflow:hidden;white-space:nowrap}
+#ovPLD .tbl td:last-child,#ovPLD .tbl th:last-child{width:34%}
 </style>
 <script>
 /* ===== MINIX ADD-ON (Nov-2026): Holiday, Provisional MTM, Admin Entry, Login Photo ===== */
@@ -1182,7 +1210,8 @@ body .mx-mega{max-height:calc(100vh - 80px)}
     var miss=f(i.missNames[d]),rep=f((i.repNames||{})[d]),tot=miss.length+rep.length;
     var btns=function(l,dt,tag){return l.map(function(x){return '<button type="button" onclick="minixAdminEntryOpen(\''+encodeURIComponent(x.name)+'\',\''+dt+'\')" style="margin:3px 4px 0 0;background:#4c1d95;color:#ede9fe;border:1px solid #7c3aed;border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer">✏️ '+esc(x.name)+(tag?' ('+dmy(dt).slice(0,5)+')':'')+'</button>';}).join('');};
     var h;
-    if(!miss.length)h='<div style="color:#34d399;font-weight:800">✅ '+dmy(d)+' – All '+tot+' traders have reported. You can send the WhatsApp message.</div><div style="color:#94a3b8;font-size:12px;margin-top:3px">(Provisional – amounts may change when the CSV is uploaded)</div>';
+    if(!tot)h='<div style="color:#94a3b8;font-weight:800">ℹ️ '+dmy(d)+' – Is company mate koi trader report list nathi – entry check karo.</div>';
+    else if(!miss.length)h='<div style="color:#34d399;font-weight:800">✅ '+dmy(d)+' – All '+tot+' traders have reported. You can send the WhatsApp message.</div><div style="color:#94a3b8;font-size:12px;margin-top:3px">(Provisional – amounts may change when the CSV is uploaded)</div>';
     else h='<div style="color:#fbbf24;font-weight:800">⚠️ '+dmy(d)+' – Provisional (CSV not uploaded yet)</div>'+
       '<div style="margin-top:6px">✅ '+rep.length+' traders have reported</div>'+
       '<div style="margin-top:3px">⏳ '+miss.length+' pending: '+esc(miss.map(function(x){return x.name;}).join(', '))+'</div>'+
@@ -1456,6 +1485,103 @@ body .mx-mega{max-height:calc(100vh - 80px)}
 })();
 
 </script>
+<style id="heroV2">
+.hrng{display:inline-flex;gap:3px;margin-right:8px;padding-right:8px;border-right:1px solid var(--line)}
+.hctb .hrg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 8px}
+.hkp>div{background:rgba(127,127,127,.07);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.hkp small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hkp b{display:block;font-size:17px;font-weight:700;white-space:nowrap;line-height:1.35}
+.hkp>div.dd{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.35)}
+.card.hero.hfull.cfull{grid-template-columns:minmax(0,1fr)!important;inset:calc(var(--cft,16px) + 6px) 14px 14px 14px!important}
+.card.hero.hfull .hero-l{display:none!important}
+.card.hero.hfull .hero-r{padding-top:10px}
+.card.hero.hfull.cfull{display:flex!important;flex-direction:column}
+.card.hero.hfull .hero-r{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.card.hero.hfull #ovCurve{flex:1 1 auto;min-height:240px;position:relative;overflow:hidden}
+.card.hero.hfull #ovCurve svg{position:absolute;left:0;top:0;width:100%!important;height:100%!important;max-height:none!important}
+.hcol line,.hcol circle{opacity:0;pointer-events:none}
+.hcol:hover line,.hcol:hover circle{opacity:1}
+</style>
+<style>
+/* Dec-2026: WhatsApp top-filter bar + Dashboard demat / charges summary */
+.wa-filt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 10px;margin-bottom:8px;border:1px dashed var(--line);border-radius:8px;font-size:12.5px;color:var(--faint)}
+.wa-filt.on{border-style:solid;border-color:var(--gain);color:var(--text)}
+.wa-filt .lvl{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font-weight:600}
+#ovDm .tbl td,#ovDm .tbl th,#ovChS .tbl td,#ovChS .tbl th{white-space:nowrap}
+</style>
+<style>
+/* Dec-2026: Insights strip + panels + Charts tab + watchlist */
+#mxIns{margin:0 0 8px;padding:0 12px}
+.ins-strip{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:3px 0}
+.ins-b{font:inherit;font-size:12.5px;line-height:1;padding:6px 11px;height:29px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 0 var(--line-2)}
+.ins-sep{width:1px;height:22px;background:var(--line-2);margin:0 4px}
+.ins-srch{display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 2px 0 var(--line-2);font-size:12.5px}
+.ins-srch input{border:0;outline:0;background:transparent;color:var(--text);font:inherit;width:150px}
+.ins-b:hover{border-color:var(--accent)}.ins-b.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ins-n{background:var(--loss);color:#fff;border-radius:8px;padding:1px 6px;font-size:10.5px;line-height:1.3}
+.ins-sp{flex:1}.ins-strip a{font-size:11.5px;color:var(--accent);text-decoration:none;cursor:pointer}.ins-strip .muted{font-size:11px}
+.ins-p{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:6px 0 10px;overflow:hidden}
+.ins-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.ins-ph h3{margin:0;font-size:14px}.ins-ph .muted{font-size:11px;min-width:0;overflow-wrap:anywhere}.ins-ph .sp,.itab-tools .sp,.rc-h .sp,.bud-act .sp{flex:1}
+.ins-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+.ins-g>.card{margin:0;min-width:0}.ins-g>.card.full{grid-column:1/-1}
+.ins-g .card-h p{overflow-wrap:anywhere}
+.itab-tools{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:11.5px}
+.itab-w{max-width:100%;overflow:visible}
+table.itab,table.corr{width:100%;table-layout:auto}
+table.itab th,table.itab td,table.corr th,table.corr td{white-space:normal;padding:4px 6px;font-size:12px;overflow-wrap:anywhere}
+table.itab td.n,table.itab th.n,table.corr td.n{white-space:nowrap;overflow-wrap:normal}
+table.itab thead th{cursor:pointer}
+table.itab tr.best td{background:rgba(34,197,94,.08)}
+.ins-sel{font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);max-width:100%}
+.ins-note{font-size:11.5px;margin:6px 0 0}
+.ins-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ins-k .kpi .v{white-space:normal}.kn{display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:var(--accent-bg,rgba(59,130,246,.15));color:var(--accent);font-size:10px;font-weight:700}
+.grade{display:inline-block;min-width:22px;text-align:center;border-radius:6px;font-weight:700;color:#fff;padding:1px 4px}
+.gA{background:#16a34a}.gB{background:#2563eb}.gC{background:#d97706}.gD{background:#dc2626}.g–{background:#94a3b8}
+.st{white-space:nowrap;font-weight:600}.st.r{color:var(--loss)}.st.a{color:var(--warn)}.st.g{color:var(--gain)}
+.ibar{display:inline-block;height:11px;border-radius:3px;vertical-align:middle;min-width:2px}
+.bud-ed{border:1px dashed var(--accent);border-radius:10px;padding:8px;margin-bottom:8px}
+.bud-in{width:100%;min-width:0;font:inherit;font-size:11.5px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:var(--panel-2);color:var(--text);text-align:right}
+.bud-act{display:flex;gap:6px;align-items:center;margin-top:8px}
+.rc-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rc-h b{font-size:15px}
+.rc-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.rc-l{margin:8px 0 6px;font-size:12.5px}.rc-m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.mxstar{cursor:pointer;color:var(--muted);margin-right:3px;font-size:13px;user-select:none}.mxstar.on{color:#f5b301}
+.ch-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.ch-tabs .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nbadge{font-size:9.5px;background:var(--warn);color:#111;border-radius:6px;padding:1px 5px;vertical-align:middle;margin-left:4px}
+.pk-l{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}
+#hbCsv{cursor:default;min-width:96px!important;gap:0!important}
+#hbCsv small{font-size:9.5px;color:var(--muted);line-height:1.15}#hbCsv b{font-size:11.5px;line-height:1.2;white-space:nowrap}
+/* C: never cut a trader name */
+.who,.who span,.lb-row .nm,.tbl td .who span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.kpis.k9 .kpi .v{text-overflow:clip!important}
+/* A: Fit to screen for existing tables */
+.tbl-fit .tbl th,.tbl-fit .tbl td{padding:3px 5px!important;font-size:11px!important}
+/* Dec-2026 v2: one-line header buttons, insight view replaces the page */
+body.ins-only .mx-content{display:none!important}
+.hbar .hb{max-width:none!important}.hbar .hb span{white-space:nowrap}
+.mx-menu3d{white-space:nowrap}
+.mx-top .mx-title,.mx-top #mxCrumb{display:none!important}
+/* Alerts in one line under its icon */
+#mxAlertBtn{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:4px;row-gap:2px}
+#mxAlertBtn svg{flex:0 0 100%!important}
+#mxAlertBtn b{background:var(--loss);color:#fff!important;border-radius:8px;padding:0 5px;font-size:10px!important;line-height:1.5}
+/* less empty space on Charts */
+.cx-wrap .cx-nav{margin:0 0 2px!important}.cx-wrap .cx-sec{margin:6px 2px 4px!important;font-size:13.5px!important}
+#page-charts .cx-nav{display:none!important}
+/* Insights summary */
+.is-top{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.is-top h3{margin:0;font-size:15px}.is-top .muted{font-size:11.5px}
+.is-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.is-card{border:1px solid var(--line);border-left:5px solid var(--line-2);border-radius:12px;background:var(--panel);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:border-color .15s}
+.is-card:hover{border-color:var(--accent)}.is-card.lv-r{border-left-color:var(--loss)}.is-card.lv-a{border-left-color:var(--warn)}.is-card.lv-g{border-left-color:var(--gain)}
+.is-h{font-weight:700;font-size:13.5px;margin-bottom:2px}.is-r{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.is-r span{color:var(--muted)}.is-r b{text-align:right}
+.is-o{margin-top:auto;align-self:flex-end;color:var(--accent);font-size:12px;font-weight:600}
+@media (max-width:1200px){.is-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.ins-g,.is-g{grid-template-columns:1fr}.pk-l{grid-template-columns:1fr}}
+@media print{#mxIns .ins-strip,#mxIns .ins-ph button{display:none!important}}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1493,9 +1619,12 @@ body .mx-mega{max-height:calc(100vh - 80px)}
       <div class="mx-mega" id="mxMega"></div>
       <div class="hbar">
         <button class="hb" type="button" id="hbHome" onclick="MX.go('overview')" title="Dashboard home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Dashboard</span></button>
+        <button class="hb" type="button" id="hbCharts" onclick="MX.go('charts')" title="All charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Charts</span></button>
+        <button class="hb" type="button" id="hbIns" onclick="MX.ins()" title="All insights at a glance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Insights</span></button>
         <button class="hb" type="button" id="mxCleanBtn" onclick="MX.clean()" title="Hide menu and buttons for presenting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Clean</span></button>
         <button class="hb" type="button" id="hbFull" onclick="MX.fullscreen()" title="Full screen (Esc to exit)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full</span></button>
         <button class="hb" type="button" id="mxThemeBtn" onclick="MX.toggleTheme()" aria-label="Switch light or dark theme"></button>
+        <div class="hb" id="hbCsv" title="CSV upload time"><small>CSV uploaded</small><b>–</b></div>
         <div class="hb g" id="hbConn" title="Connected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><span>Online</span></div>
         <div id="minixPresenceBox" class="minix-presence-box" onclick="minixPresenceToggle(event)">
           <span class="minix-presence-dot"></span>
@@ -2235,7 +2364,7 @@ function niceTicks(min,max,n){if(min===max){max=min+1;min=min-1;}var span=max-mi
 function axisShort(v){var a=Math.abs(v),s=v<0?'-':'';if(a>=1e7)return s+trimDec(a/1e7)+'Cr';if(a>=1e5)return s+trimDec(a/1e5)+'L';if(a>=1e3)return s+trimDec(a/1e3)+'K';return s+Math.round(a);}
 function chartWidth(el){var c=el&&el.closest?el.closest('.cfull'):null;if(c)return Math.max(280,Math.floor((el.clientWidth||c.clientWidth-40)/1.35));return Math.max(280,Math.floor(el.clientWidth||el.parentNode.clientWidth||600));}
 function fsH(el,def){var c=el&&el.closest?el.closest('.cfull'):null;if(!c){var pc=el&&el.closest&&el.closest('#page-charts');if(!pc)return def;var cd=el.closest('.card');return cd&&cd.classList.contains('sp12')?Math.min(def,240):Math.min(def,185);}var hd=c.querySelector('.card-h'),av=(c.clientHeight-(hd?hd.offsetHeight:0)-80)/1.35;return Math.max(def,Math.round(av));}
-function cxTop(){var fb=D.querySelector('.mx-filters'),b=fb?fb.getBoundingClientRect().bottom:10;D.body.style.setProperty('--cft',Math.max(8,Math.round(b+6))+'px');}
+function cxTop(){var z=(typeof ZOOM==='number'&&ZOOM>0)?ZOOM/100:1,fb=D.querySelector('#mxInsStrip')&&D.querySelector('#mxInsStrip').offsetParent?D.querySelector('#mxInsStrip'):D.querySelector('.mx-filters'),b=fb?fb.getBoundingClientRect().bottom:10;D.body.style.setProperty('--cft',Math.max(8,Math.round(b/z+6))+'px');}
 /* Bar chart: items [{label, value, tip}] — green above zero, red below. */
 function barChart(el,items,o){
   o=o||{};if(!o.flat&&el&&el.closest&&el.closest('#page-charts')&&items.length&&items.length<=40)return col3d(el,items,{h:o.h||240,vfmt:o.vfmt||null});var W=chartWidth(el),H=fsH(el,o.h||240),L=52,R=10,T=20,B=o.rot?54:26;
@@ -2259,33 +2388,51 @@ function hbarChart(el,items,o){
   var gap=mxN?72:8,span=W-L-gap-R,scale=span/((mxP+mxN)||1),zero=L+gap+mxN*scale,g='';
   g+='<line x1="'+zero+'" x2="'+zero+'" y1="0" y2="'+H+'" style="stroke:var(--line-2)"/>';
   items.forEach(function(it,i){var yy=5+i*rowH,w=Math.abs(it.value)*scale,x=it.value>=0?zero:zero-w;
-    g+='<text x="'+(L-8)+'" y="'+(yy+14)+'" text-anchor="end" style="fill:var(--text)">'+esc(it.label.length>24?it.label.slice(0,23)+'…':it.label)+'</text>';
+    g+='<text x="'+(L-8)+'" y="'+(yy+14)+'" text-anchor="end" style="fill:var(--text)">'+esc(it.label.length>40?it.label.slice(0,39)+'…':it.label)+'</text>';
     g+='<rect x="'+x+'" y="'+(yy+3)+'" width="'+Math.max(1,w)+'" height="'+(rowH-8)+'" rx="2" style="fill:'+(it.value>=0?'var(--gain)':'var(--loss)')+'" data-tip="'+esc(it.label+'\n'+money(it.value))+'"/>';
     g+='<text x="'+(it.value>=0?x+w+5:x-5)+'" y="'+(yy+14)+'" text-anchor="'+(it.value>=0?'start':'end')+'">'+short(it.value)+'</text>';});
   el.innerHTML='<svg class="mxc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ranking chart">'+g+'</svg>';
 }
 /* Line chart: series [{name,color,points:[{x,y}]}] sharing x labels. */
 function lineChart(el,series,o){
-  o=o||{};var W=chartWidth(el),H=fsH(el,o.h||230),L=56,R=12,T=20,B=24;
+  o=o||{};var W,H;
+  if(o.hero){var hr=el.closest('.hero-r'),cd=el.closest('.card'),hb=hr&&hr.querySelector('.hctb'),tbh=hb?hb.offsetHeight+4:0;W=Math.max(280,Math.floor(el.clientWidth||600));
+    if(cd&&cd.classList.contains('hfull')&&el.clientHeight>200&&el.clientWidth>200){W=Math.floor(el.clientWidth);H=Math.floor(el.clientHeight);}
+    else if(cd&&cd.classList.contains('hfull')){var hl=cd.querySelector('.hero-l');var hk=hr&&hr.querySelector('.hkp');H=Math.max(240,cd.clientHeight-(hl&&hl.offsetParent?hl.offsetHeight:0)-(hk?hk.offsetHeight+8:0)-tbh-44);}
+    else{var cs=hr?getComputedStyle(hr):null,pd=cs?(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0):0;H=Math.max(o.h||125,Math.min(560,Math.floor((hr?hr.clientHeight:0)-pd-tbh-2)));}}
+  else{W=chartWidth(el);H=fsH(el,o.h||230);}
+  var L=56,R=12,T=20,B=24;if(o.hero){var hp0=(series[0]&&series[0].points)||[],hlv=hp0.length?hp0[hp0.length-1].y:0,hnt=(o.tipfmt?o.tipfmt(hlv):short(hlv))+' (now)';R=Math.round(Math.min(190,Math.max(84,hnt.length*6.6+34)));}
   var xs=uniq([].concat.apply([],series.map(function(s){return s.points.map(function(p){return p.x;});}))).sort();
   if(!xs.length){el.innerHTML='<div class="empty">No data for this selection</div>';return;}
   var all=[].concat.apply([],series.map(function(s){return s.points.map(function(p){return p.y;});}));
   var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(o.zero){mn=Math.min(0,mn);mx=Math.max(0,mx);}
   var ticks=niceTicks(mn,mx,4),lo=ticks[0],hi=ticks[ticks.length-1];
+  if(o.hero){var hsp=(mx-mn)||1,hlo=mn-hsp*0.07,hhi=mx+hsp*0.05,htk=niceTicks(mn,mx,5).filter(function(t){return t>=hlo-1e-9&&t<=hhi+1e-9;});if(htk.length>=2){ticks=htk;lo=hlo;hi=hhi;}}
   var xi={};xs.forEach(function(x,i){xi[x]=i;});var X=function(i){return L+(xs.length<2?(W-L-R)/2:i*(W-L-R)/(xs.length-1));},Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo));};
-  var g='';ticks.forEach(function(t){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" style="stroke:var(--line)" '+(t===0&&o.zero?'':'stroke-dasharray="2 4"')+'/><text x="'+(L-6)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+(o.fmt?o.fmt(t):axisShort(t))+'</text>';});
+  var g='';ticks.forEach(function(t){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" style="stroke:'+(t===0&&o.hero?'var(--muted)':'var(--line)')+'" '+(t===0&&o.zero?(o.hero?'stroke-width="1.2" opacity=".7"':''):'stroke-dasharray="2 4"')+'/><text x="'+(L-6)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+(o.fmt?o.fmt(t):axisShort(t))+'</text>';});
   var nlab=Math.max(2,Math.floor((W-L-R)/80)),step=Math.ceil(xs.length/nlab);
-  xs.forEach(function(x,i){if(i%step===0||i===xs.length-1&&xs.length<6)g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.xfmt?o.xfmt(x):dShort(x))+'</text>';});
+  var hmi=[];if(o.xmode==='month'){xs.forEach(function(x,i){if(i===0||String(x).slice(0,7)!==String(xs[i-1]).slice(0,7))hmi.push(i);});if(hmi.length>1&&X(hmi[1])-X(0)<44)hmi.shift();}
+  if(o.xmode==='month'&&hmi.length>=3){var hks=Math.ceil(hmi.length/nlab);hmi.forEach(function(i,j){if(j%hks===0)g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(monYY(xs[i]))+'</text>';});}
+  else xs.forEach(function(x,i){if(i%step===0||(o.hero&&i===xs.length-1&&X(i)-X(i-i%step)>60)||i===xs.length-1&&xs.length<6)g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.xfmt?o.xfmt(x):dShort(x))+'</text>';});
+  if(o.hero){var zo=Math.max(0,Math.min(1,(Y(Math.max(lo,Math.min(0,hi)))-T)/(H-T-B))).toFixed(4);g+='<defs><linearGradient id="hgZ" gradientUnits="userSpaceOnUse" x1="0" y1="'+T+'" x2="0" y2="'+(H-B)+'"><stop offset="'+zo+'" style="stop-color:var(--gain)"/><stop offset="'+zo+'" style="stop-color:var(--loss)"/></linearGradient></defs>';series.forEach(function(s){s.color='url(#hgZ)';});}
   series.forEach(function(s){var pts=s.points.map(function(p){return [X(xi[p.x]),Y(p.y)];});if(!pts.length)return;
     var d='M'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join('L');
-    if(o.area){var base=Y(Math.max(lo,Math.min(0,hi)));g+='<path d="'+d+'L'+pts[pts.length-1][0].toFixed(1)+','+base+'L'+pts[0][0].toFixed(1)+','+base+'Z" style="fill:'+s.color+'" opacity=".12"/>';}
+    if(o.area){var base=Y(Math.max(lo,Math.min(0,hi)));g+='<path d="'+d+'L'+pts[pts.length-1][0].toFixed(1)+','+base+'L'+pts[0][0].toFixed(1)+','+base+'Z" style="fill:'+s.color+'" opacity="'+(o.hero?'.16':'.12')+'"/>';}
     g+='<path d="'+d+'" fill="none" style="stroke:'+s.color+'" stroke-width="2" stroke-linejoin="round"/>';
     var ys=s.points.map(function(p){return p.y;}),ix={};ix[ys.indexOf(Math.max.apply(null,ys))]='t';ix[ys.indexOf(Math.min.apply(null,ys))]='b';ix[ys.length-1]=ix[ys.length-1]||(ys[ys.length-1]>=0?'t':'b');
+    if(o.hero){Object.keys(ix).forEach(function(k){var p=pts[k],v=ys[k];if(!p)return;var lst=+k===pts.length-1,c=v>=0?'var(--vlp)':'var(--vln)',vmx=Math.max.apply(null,ys);
+      g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.8" style="fill:'+c+';stroke:var(--panel)" stroke-width="1.6"/>';
+      var tx=(o.tipfmt?o.tipfmt(v):short(v))+(lst?' (now)':v===vmx?' (max)':' (min)');
+      if(lst){var tw=tx.length*6.6+14,px=Math.min(p[0]+10,W-tw-2),py=Math.max(T-12,Math.min(H-B-10,p[1]-11));g+='<g class="hlb">'+(px>p[0]+4?'<line x1="'+(p[0]+4).toFixed(1)+'" x2="'+px.toFixed(1)+'" y1="'+p[1].toFixed(1)+'" y2="'+(py+10.5).toFixed(1)+'" style="stroke:'+c+'" stroke-width="1.2"/>':'')+'<rect x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+tw.toFixed(1)+'" height="21" rx="10.5" style="fill:var(--panel);stroke:'+c+'" stroke-width="1.2"/><text x="'+(px+7).toFixed(1)+'" y="'+(py+14.5).toFixed(1)+'" style="fill:'+c+';font-size:12px;font-weight:700">'+tx+'</text></g>';}
+      else g+='<text x="'+p[0].toFixed(1)+'" y="'+(ix[k]==='t'?p[1]-9:p[1]+17).toFixed(1)+'" text-anchor="middle" style="fill:'+c+';paint-order:stroke;stroke:var(--panel);stroke-width:3.5px;stroke-linejoin:round;font-size:12px;font-weight:700">'+tx+'</text>';});return;}
     Object.keys(ix).forEach(function(k){var p=pts[k],v=ys[k];if(!p)return;var lst=+k===pts.length-1,an=lst?'end':(+k===0?'start':'middle');g+='<text x="'+(lst?p[0]-4:p[0]).toFixed(1)+'" y="'+(ix[k]==='t'?p[1]-6:p[1]+13).toFixed(1)+'" text-anchor="'+an+'" style="fill:'+(o.hero?(v>=0?'var(--vlp)':'var(--vln)'):s.color)+';paint-order:stroke;stroke:var(--panel);stroke-width:3.5px;stroke-linejoin:round;font-size:12px;font-weight:700">'+(o.tipfmt?o.tipfmt(v):short(v))+(o.hero?(+k===pts.length-1?' (now)':v===Math.max.apply(null,ys)?' (max)':' (min)'):'')+'</text>';});});
   /* invisible hover columns */
-  var cw=(W-L-R)/Math.max(1,xs.length-1);
-  xs.forEach(function(x,i){var t=(o.xfmt?o.xfmt(x):dmy(x));series.forEach(function(s){var p=s.points.find(function(q){return q.x===x;});if(p)t+='\n'+s.name+': '+(o.tipfmt?o.tipfmt(p.y):money(p.y));});
-    g+='<rect x="'+(X(i)-cw/2)+'" y="'+T+'" width="'+Math.max(2,cw)+'" height="'+(H-T-B)+'" fill="transparent" data-tip="'+esc(t)+'"/>';});
+  var cw=(W-L-R)/Math.max(1,xs.length-1),hm={};
+  if(o.hero&&series[0]){var hpk=0,hpv=0;(o.full||series[0].points).slice().sort(function(a,b){return a.x<b.x?-1:1;}).forEach(function(p){hpk=Math.max(hpk,p.y);hm[p.x]={d:p.y-hpv,dd:p.y-hpk};hpv=p.y;});}
+  xs.forEach(function(x,i){var t=(o.xfmt?o.xfmt(x):o.hero?dMonY(x):dmy(x));series.forEach(function(s){var p=s.points.find(function(q){return q.x===x;});if(p)t+='\n'+s.name+': '+(o.tipfmt?o.tipfmt(p.y):money(p.y));});
+    if(hm[x])t+='\nDay P&L: '+(hm[x].d>=0?'+':'')+money(hm[x].d)+'\nDrawdown from peak: '+money(hm[x].dd)+(o.fund?' ('+pct(hm[x].dd/o.fund*100)+' of avg fund)':'');
+    var hcr='<rect x="'+(X(i)-cw/2)+'" y="'+T+'" width="'+Math.max(2,cw)+'" height="'+(H-T-B)+'" fill="transparent" data-tip="'+esc(t)+'"/>';
+    if(o.hero&&series[0]){var hq=series[0].points.find(function(q){return q.x===x;}),hx=X(i).toFixed(1);g+='<g class="hcol"><line x1="'+hx+'" x2="'+hx+'" y1="'+T+'" y2="'+(H-B)+'" style="stroke:var(--muted)" stroke-dasharray="3 3"/>'+(hq?'<circle cx="'+hx+'" cy="'+Y(hq.y).toFixed(1)+'" r="4.5" style="fill:var(--panel);stroke:'+(hq.y>=0?'var(--vlp)':'var(--vln)')+'" stroke-width="2"/>':'')+hcr+'</g>';}else g+=hcr;});
   el.innerHTML='<svg class="mxc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'Line chart')+'">'+g+'</svg>'+(series.length>1?'<div class="legend">'+series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+esc(s.name)+'</span>';}).join('')+'</div>':'');
 }
 /* Stacked bars (positive values only) for charge breakup. */
@@ -2327,8 +2474,10 @@ function table(el,o){
   if(o.groups&&!o.tree)o.tree=o.groups.map(function(g){return {row:g.row,children:g.children.map(function(r){return {row:r};})};});
   function flat(nodes,depth,out){nodes.forEach(function(n){var has=n.children&&n.children.length;out.push(Object.assign({},n.row,has?{_grp:1}:{},{_depth:depth}));if(has)flat(n.children,depth+1,out);});return out;}
   exportables.push({title:o.title,columns:o.columns,rows:o.tree?flat(o.tree,0,[]):o.rows,total:o.total});
-  function sorter(a,b){var k=st.key;if(!k)return 0;var x=a[k],y=b[k];if(x===Infinity)x=1e18;if(y===Infinity)y=1e18;if(typeof x==='string'||typeof y==='string')return String(x).localeCompare(String(y))*st.dir;return ((x||0)-(y||0))*st.dir;}
-  function rowHtml(r,extra,first){return '<tr'+(extra||'')+'>'+o.columns.map(function(c,ci){var v=r[c.key];var inner=fmtCell(c,v,r);if(ci===0&&first)inner=first+inner;return '<td class="'+(isNumType(c.type)?'n':'')+'">'+inner+'</td>';}).join('')+'</tr>';}
+  function sorter(a,b){var wa=(a&&a.name&&window.MX_W&&window.MX_W[a.name])?1:0,wb=(b&&b.name&&window.MX_W&&window.MX_W[b.name])?1:0;if(wa!==wb)return wb-wa;var k=st.key;if(!k)return 0;var x=a[k],y=b[k];if(x===Infinity)x=1e18;if(y===Infinity)y=1e18;if(typeof x==='string'||typeof y==='string')return String(x).localeCompare(String(y))*st.dir;return ((x||0)-(y||0))*st.dir;}
+  if(st.fit==null){try{st.fit=!!(JSON.parse(localStorage.getItem('MX_FITT')||'{}')||{})[o.id];}catch(e){st.fit=false;}}
+  function colsNow(){return st.fit?o.columns.filter(function(c,i){return i===0||!/demat|portfolio|research|strategy|company|days|traders|dividend|utili|margin|count/i.test(c.label);}):o.columns;}
+  function rowHtml(r,extra,first){return '<tr'+(extra||'')+'>'+colsNow().map(function(c,ci){var v=r[c.key];var inner=fmtCell(c,v,r);if(ci===0&&first)inner=first+inner;return '<td class="'+(isNumType(c.type)?'n':'')+'">'+inner+'</td>';}).join('')+'</tr>';}
   function draw(){
     var q=st.q.toLowerCase(),body='';
     var match=function(r){if(!q)return true;return o.columns.some(function(c){return !isNumType(c.type)&&String(r[c.key]||'').toLowerCase().indexOf(q)>=0;});};
@@ -2349,14 +2498,16 @@ function table(el,o){
       body=rows.map(function(r,i){return rowHtml(r,o.onRow?' class="click" data-i="'+i+'"':'');}).join('');
     }
     if(!body)body='<tr><td colspan="'+o.columns.length+'" class="empty">No data for this selection</td></tr>';
-    var head='<tr>'+o.columns.map(function(c){return '<th class="'+(isNumType(c.type)?'n':'')+'" data-k="'+c.key+'" title="'+esc(c.hint||'Sort')+'">'+esc(c.label)+(st.key===c.key?'<span class="arr">'+(st.dir>0?'▲':'▼')+'</span>':'')+'</th>';}).join('')+'</tr>';
+    var head='<tr>'+colsNow().map(function(c){return '<th class="'+(isNumType(c.type)?'n':'')+'" data-k="'+c.key+'" title="'+esc(c.hint||'Sort')+'">'+esc(c.label)+(st.key===c.key?'<span class="arr">'+(st.dir>0?'▲':'▼')+'</span>':'')+'</th>';}).join('')+'</tr>';
     var foot=o.total?'<tfoot>'+rowHtml(o.total)+'</tfoot>':'';
     var tools='';
     if(o.tree)tools+='<button type="button" class="btn sm" data-x="open">+ Expand all</button><button type="button" class="btn sm" data-x="close">− Collapse all</button>';
+    if(o.columns.length>4)tools+='<button type="button" class="btn sm" data-fitx title="Hide less important columns">⛶ Fit: '+(st.fit?'On':'Off')+'</button>';
     if(o.search!==false)tools+='<input class="search" type="search" placeholder="Search" aria-label="Search table" value="'+esc(st.q)+'">';
     el.innerHTML=(tools?'<div class="tbl-tools">'+tools+'</div>':'')+'<div class="tbl-wrap"><table class="tbl"><thead>'+head+'</thead><tbody>'+body+'</tbody>'+foot+'</table></div>';
     var s=el.querySelector('input.search');if(s){s.oninput=function(){st.q=s.value;var pos=s.selectionStart;draw();var n=el.querySelector('input.search');n.focus();n.setSelectionRange(pos,pos);};}
     el.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){st.all=b.dataset.x==='open';st.open={};draw();};});
+    el.classList.toggle('tbl-fit',!!st.fit);var fx=el.querySelector('[data-fitx]');if(fx)fx.onclick=function(){st.fit=!st.fit;try{var m=JSON.parse(localStorage.getItem('MX_FITT')||'{}')||{};if(st.fit)m[o.id]=1;else delete m[o.id];localStorage.setItem('MX_FITT',JSON.stringify(m));}catch(e){}draw();};
     el.querySelectorAll('th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;if(st.key===k)st.dir=-st.dir;else{st.key=k;st.dir=isNumType((o.columns.find(function(c){return c.key===k;})||{}).type)?-1:1;}draw();};});
     el.querySelectorAll('tr.grp').forEach(function(tr){tr.onclick=function(){var k=tr.dataset.g;if(st.all){st.all=false;el.querySelectorAll('tr.grp').forEach(function(t){st.open[t.dataset.g]=true;});}st.open[k]=!st.open[k];draw();};});
     if(o.onRow){el.querySelectorAll('tbody tr.click').forEach(function(tr){tr.onclick=function(){var r=tr.dataset.i!=null?el._rows[+tr.dataset.i]:el._leaf[+tr.dataset.l];o.onRow(r);};});}
@@ -2399,7 +2550,7 @@ function photoOf(name,kind){
 function limitOf(name){var s=setting('Trader',name);var v=num(s.limit_pct);return v>0?v:DEFAULT_LIMIT;}
 avatar=function(name,size,kind){var p=photoOf(name,kind);var st=size?' style="width:'+size+'px;height:'+size+'px"':'';
   if(p)return '<img class="av" src="'+p+'" alt=""'+st+'>';var ini=String(name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();return '<span class="av av-'+(kind||'Trader')+'"'+st+'>'+esc(ini)+'</span>';};
-function who(name,kind){kind=kind||'Trader';if(/^(grand )?total/i.test(name))return '<b>'+esc(name)+'</b>';return '<span class="who pk" data-pk="'+pk(kind,name)+'" title="Open profile">'+avatar(name,0,kind)+'<span>'+esc(name)+'</span></span>';}
+function who(name,kind){kind=kind||'Trader';if(/^(grand )?total/i.test(name))return '<b>'+esc(name)+'</b>';return (kind==='Trader'&&MX.starH?MX.starH(name):'')+'<span class="who pk" data-pk="'+pk(kind,name)+'" title="Open profile">'+avatar(name,0,kind)+'<span>'+esc(name)+'</span></span>';}
 nameCol={key:'name',label:'Trader',render:function(v){return who(v,'Trader');}};
 var pmCol={key:'name',label:'Portfolio',render:function(v){return who(v,'Portfolio');}};
 var resCol={key:'name',label:'Researcher',render:function(v){return who(v,'Researcher');}};
@@ -2693,6 +2844,7 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!D.fullscreenEleme
 D.addEventListener('fullscreenchange',function(){var b=$('hbFull'),s=b&&b.querySelector('span');if(s)s.textContent=D.fullscreenElement?'Exit full':'Full';});
 function setTopH(){var t=$('mxTopWrap');if(t)D.documentElement.style.setProperty('--mxTopH',t.offsetHeight+'px');}
 window.addEventListener('resize',function(){setTopH();});
+window.addEventListener('resize',function(){if(!window.HFULL)return;clearTimeout(window._hfRs);window._hfRs=setTimeout(function(){if(typeof cxTop==='function')cxTop();if(window._heroDraw)window._heroDraw();},150);});
 var curSec=null;
 MX.viewPhoto=function(){var im=D.querySelector('#mxModalBox .pf-av img');if(!im){showMessage('No photo uploaded for this person');return;}var v=$('mxPhotoView');if(!v){v=D.createElement('div');v.id='mxPhotoView';v.setAttribute('role','dialog');v.setAttribute('aria-label','Profile photo');v.innerHTML='<button type="button" class="pv-x" onclick="MX.closePhoto()">✕ Close</button><img alt="Profile photo">';v.onclick=function(e){if(e.target===v)MX.closePhoto();};D.body.appendChild(v);}v.querySelector('img').src=im.src;v.classList.add('on');};
 MX.closePhoto=function(){var v=$('mxPhotoView');if(v)v.classList.remove('on');};
@@ -2824,8 +2976,9 @@ function ovArrange(el){
     [q('#ovSeg'),4],[q('#ovDR'),4],[q('#ovFy'),4],
     [q('#ovCmb'),8],[q('#ovBot'),4],
     [q('#ovRoi'),4],[q('#ovRkW'),4],[q('#ovRkM'),4],
-    [q('#ovPLD'),8],[q('#ovCUt'),4],
+    [q('#ovPLD'),7],[q('#ovCUt'),5],
     [q('#ovChCo'),4],[q('#ovCh3'),4],[q('#ovPL'),4],
+    [q('#ovDm'),8],[q('#ovChS'),4],
     [q('#ovHm3'),4],[q('#ovHeat'),5],[q('#ovCal'),3]];
   var old=Array.from(el.children),g=D.createElement('div');g.className='ovg';var seen=[];
   LAY.forEach(function(r){var x=r[0];if(!x||seen.indexOf(x)>=0)return;seen.push(x);x.classList.add('sp'+r[1]);g.appendChild(x);});
@@ -3056,9 +3209,20 @@ R.charts=function(el,rows){CX.trS=CX.trS||'net';CX.lblOff=CX.lblOff||{};CX.segP=
     tb.querySelector('[data-ct="lbl"]').onclick=function(){var off=!card.classList.contains('cxlbl-off');card.classList.toggle('cxlbl-off',off);this.textContent='Labels: '+(off?'Off':'On');CX.lblOff=CX.lblOff||{};if(k){CX.lblOff[k]=off?1:0;cxKeep();}};});};
 
 /* hero chart: Labels on/off + full screen */
+function monYY(s){var p=String(s).split('-');return p.length===3?MON[+p[1]-1]+'-'+p[0].slice(2):s;}
+function dMonY(s){var p=String(s).split('-');return p.length===3?p[2]+'-'+MON[+p[1]-1]+'-'+p[0].slice(2):s;}
+function heroRngV(){if(window.HRNG==null){try{window.HRNG=+(localStorage.getItem('MX_HERO_RNG')||0);}catch(e){window.HRNG=0;}}return +window.HRNG||0;}
+function heroRng(){var r=heroRngV(),tt={30:'Show the last 1 month (daily dates)',91:'Show the last 3 months',182:'Show the last 6 months',0:'Show the whole period'};return '<span class="hrng">'+[[30,'1M'],[91,'3M'],[182,'6M'],[0,'All']].map(function(b){return '<button type="button" class="btn sm hrg'+(r===b[0]?' on':'')+'" data-hrg="'+b[0]+'" title="'+tt[b[0]]+'">'+b[1]+'</button>';}).join('')+'</span>';}
+function heroKpis(rows,s,from,to){var g=groupBy(rows,function(o){return o.company;}),ks=Array.from(g.keys()).sort(function(a,b){return a<b?-1:1;});
+  var hco=window.HCO&&ks.indexOf(window.HCO)>=0?window.HCO:'all',cs=hco==='all'?s:stats(g.get(hco),GSEG),cv=cs.curve||[],pk=0;cv.forEach(function(p){if(p.y>pk)pk=p.y;});var fp=(cv.length?cv[cv.length-1].y:0)-pk;
+  var h='<div class="hkp"><div><small>Net P&amp;L after charges</small><b class="num '+cls(s.net)+'">'+money(s.net)+'</b><small>ROI <span class="'+cls(s.roi)+'">'+pct(s.roi)+'</span> · Avg fund '+short(s.fund)+'</small></div>';
+  ks.forEach(function(c){var st=stats(g.get(c),GSEG);h+='<div><small>'+esc(c.replace(' Pvt Ltd',''))+'</small><b class="num '+cls(st.net)+'">'+money(st.net)+'</b><small>ROI <span class="'+cls(st.roi)+'">'+pct(st.roi)+'</span> · '+plural(st.days,'day')+'</small></div>';});
+  h+='<div><small>Profit / loss days</small><b><span class="gain">'+s.dpos+'</span> / <span class="loss">'+s.dneg+'</span></b><small>'+plural(s.days,'total day')+'</small></div>';
+  h+='<div class="dd"><small>From peak'+(hco==='all'?'':' · '+esc(hco.replace(' Pvt Ltd','').replace('Minix ','')))+'</small><b class="num '+cls(fp)+'">'+money(fp)+'</b><small>Max drawdown <span class="loss">'+money(cs.maxDD||0)+'</span></small></div>';
+  return h+'<div><small>Period</small><b style="font-size:14px">'+(from?dmy(from)+' to '+dmy(to):'–')+'</b><small>'+plural(s.traders,'trader')+'</small></div></div>';}
 function heroLblOff(){try{return localStorage.getItem('MX_HERO_LBL')==='off';}catch(e){return false;}}
 function heroTools(){var lb=$('hLbl'),fs=$('hFs');if(!lb||!fs)return;var card=lb.closest('.card');
-  if(window.HFULL){if(typeof cxTop==='function')cxTop();D.body.classList.add('cfull-on');}
+  if(window.HFULL){D.body.classList.add('cfull-on');if(typeof cxTop==='function')cxTop();requestAnimationFrame(function(){if(typeof cxTop==='function')cxTop();requestAnimationFrame(function(){if(window.HFULL&&window._heroDraw)window._heroDraw();});});}
   lb.onclick=function(){var off=!card.classList.contains('hlbl-off');card.classList.toggle('hlbl-off',off);this.textContent='Labels: '+(off?'Off':'On');try{localStorage.setItem('MX_HERO_LBL',off?'off':'on');}catch(e){}};
   fs.onclick=function(){window.HFULL=!window.HFULL;if(!window.HFULL)D.body.classList.remove('cfull-on');render();};
   if(!window._hfEsc){window._hfEsc=1;D.addEventListener('keydown',function(e){if(e.key==='Escape'&&window.HFULL){window.HFULL=false;D.body.classList.remove('cfull-on');render();}});}}
@@ -3160,17 +3324,26 @@ function waShell(host,left,msg,msg2,t2){
   var pOn=waPctOn(waTab);if(!pOn){msg=waNoPct(msg);if(msg2)msg2=waNoPct(msg2);}
   var fmtC='<label>Message format'+segBtns('wapct',[['1','With %'],['0','No %']],pOn?'1':'0')+'</label>',o0='<div class="wa-ctl">';
   left=left.indexOf(o0)===0?'<div class="wa-ctl wa-top">'+fmtC+left.slice(o0.length):'<div class="wa-ctl wa-top">'+fmtC+'</div>'+left;
+  left=waFiltBar()+left;
   host.innerHTML='<div class="wa-grid"><div>'+left+'</div><div><div class="wa-phone"><div class="wa-head"><i>M</i>MINIX Trading · preview</div><div class="wa-bub">'+waFmt(msg)+'</div></div><div class="wa-act"><button type="button" class="btn wa" id="waSend">Send via WhatsApp</button><button type="button" class="btn" id="waCopy">Copy text</button></div></div></div>';
   $('waSend').onclick=function(){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(msg),'_blank','noopener');};
   $('waCopy').onclick=function(){waCopy(msg);};
+  var igB=$('waIgn');if(igB)igB.onchange=function(){waIgn=igB.checked;try{localStorage.setItem('MX_WA_IGN',waIgn?'1':'0');}catch(e){}render();};
   bindSeg(host,'wapct',function(v){var m=waPctGet();m[waTab]=v==='1'?1:0;try{localStorage.setItem('MX_WA_PCT',JSON.stringify(m));}catch(e){}if(waTab==='k')waKanwal(host);else if(waTab==='s')waSeg(host);else waDaily(host);});
   if(msg2){var col=$('waSend').closest('.wa-act').parentNode;col.insertAdjacentHTML('beforeend','<div class="wa-phone" style="margin-top:12px"><div class="wa-head"><i>M</i>'+esc(t2||'Second message')+'</div><div class="wa-bub">'+waFmt(msg2)+'</div></div><div class="wa-act"><button type="button" class="btn wa" id="waSend2">Send via WhatsApp</button><button type="button" class="btn" id="waCopy2">Copy text</button></div>');$('waSend2').onclick=function(){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(msg2),'_blank','noopener');};$('waCopy2').onclick=function(){waCopy(msg2);};}}
 function waRow(l,v,c){return '<div class="wa-row"><span>'+l+'</span><b class="'+(c||'')+'">'+v+'</b></div>';}
 var waTab='k',waK={seg:'eq',date:'',eq:'',fno:'',_d:''},waS={co:'',fy:'',date:'',seg:'all',open:{},split:true};
+/* Dec-2026: the top filter (FY / Company / Demat / Trader ...) applies to all WhatsApp tabs; "Ignore top filter" = full data */
+var waIgn=(function(){try{return localStorage.getItem('MX_WA_IGN')==='1';}catch(e){return false;}})();
+function waFiltOn(){if(F.from||F.to)return true;for(var i=0;i<FKEYS.length;i++)if(F[FKEYS[i][0]].size)return true;return false;}
+function waBase(){return waIgn?ROWS:FILTERED;}
+function waFiltBar(){var parts=[];FKEYS.forEach(function(k){if(F[k[0]].size)parts.push(k[1]+': '+Array.from(F[k[0]]).join(', '));});if(F.from||F.to)parts.push('Dates: '+(F.from?dmy(F.from):'start')+' to '+(F.to?dmy(F.to):'latest'));
+  var txt=!parts.length?'No top filter – full data':waIgn?'Top filter ignored – full data ('+parts.join(' · ')+')':'✅ Filter on: '+parts.join(' · ');
+  return '<div class="wa-filt'+(parts.length&&!waIgn?' on':'')+'"><span>'+esc(txt)+'</span>'+(parts.length?'<label class="lvl"><input type="checkbox" id="waIgn"'+(waIgn?' checked':'')+'> Ignore top filter</label>':'')+'</div>';}
 function waKanwal(host,focusKey){
-  var kr=ROWS.filter(function(o){return /kanwal/i.test(o.trader);});
+  var kr=waBase().filter(function(o){return /kanwal/i.test(o.trader);});
   if(!waK.date)waK.date=iso(new Date());
-  if(waK._d!==waK.date){var sv={};try{sv=JSON.parse(localStorage.getItem('MX_KMTM_'+waK.date)||'{}');}catch(e){}waK.eq=sv.eq||'';waK.fno=sv.fno||'';waK._d=waK.date;if(!waK.eq&&!waK.fno){var ke=0,kf=0,hit=false;uniq(ROWS.map(function(o){return o.company;})).forEach(function(co){var e=dplGet(co,waK.date);if(!e)return;Object.keys(e).forEach(function(k){if(/kanwal/i.test(k)){hit=true;ke+=num(e[k].e);kf+=num(e[k].f);}});});if(hit){waK.eq=ke?String(ke):'';waK.fno=kf?String(kf):'';}}}
+  if(waK._d!==waK.date){var sv={};try{sv=JSON.parse(localStorage.getItem('MX_KMTM_'+waK.date)||'{}');}catch(e){}waK.eq=sv.eq||'';waK.fno=sv.fno||'';waK._d=waK.date;if(!waK.eq&&!waK.fno){var ke=0,kf=0,hit=false;uniq(waBase().map(function(o){return o.company;})).forEach(function(co){var e=dplGet(co,waK.date);if(!e)return;Object.keys(e).forEach(function(k){if(/kanwal/i.test(k)){hit=true;ke+=num(e[k].e);kf+=num(e[k].f);}});});if(hit){waK.eq=ke?String(ke):'';waK.fno=kf?String(kf):'';}}}
   var inv=cfgGet('KANWAL_INVESTED',{eq:0,fno:0}),prev=function(S){return sum(kr.filter(function(o){return o.iso<waK.date;}),function(o){return o.seg[S].net;});};
   /* Nov-2026: invested value = Kanwal's whole fund from the CSV (one Fund column for "FNO & Cash"), as on report date;
      same fund for Equity / FNO / Combined (Combined counts it once). Admin value only when the CSV has no Kanwal fund. */
@@ -3187,17 +3360,17 @@ function waKanwal(host,focusKey){
   var recent='<div class="wa-sec"><h3>Recent days from data</h3><div class="tbl-wrap" style="max-height:240px"><table class="tbl"><thead><tr><th>Date</th><th class="n">Day MTM</th><th class="n">Total MTM</th><th class="n">Current value</th></tr></thead><tbody>'+(dts.map(function(d){var dn=sum(kr.filter(function(o){return o.iso===d;}),function(o){return C.S.reduce(function(a,S){return a+o.seg[S].net;},0);}),c=cum(d);return '<tr><td>'+dmy(d)+'</td><td class="n '+cls(dn)+'">'+inrS(dn)+'</td><td class="n '+cls(c)+'">'+inrS(c)+'</td><td class="n">'+inrS(kInv(d)+c)+'</td></tr>';}).join('')||'<tr><td colspan="4" class="empty">No KANWAL rows in data</td></tr>')+'</tbody></table></div></div>';
   var left='<div class="wa-ctl">'+segBtns('wak',[['eq','Equity MTM'],['fno','FNO MTM'],['all','Combined (Equity + FNO)']],waK.seg)+'<label>Report date<input class="wa-in" type="date" id="waKDate" value="'+waK.date+'"></label></div>'+
     '<div class="wa-ctl">'+(waK.seg!=='fno'?inp('eq','Today’s Equity MTM (₹) *'):'')+(waK.seg!=='eq'?inp('fno','Today’s FNO MTM (₹) *'):'')+'</div>'+
-    (C.inv?'':'<p class="wa-note">Invested value is not in the CSV for Kanwal and not set by Admin. Admin can set a fallback in Admin Settings → WhatsApp settings.</p>')+
+    (kr.length?'':'<p class="wa-note">No KANWAL rows for the top filter. Change the filter or tick “Ignore top filter”.</p>')+(C.inv?'':'<p class="wa-note">Invested value is not in the CSV for Kanwal and not set by Admin. Admin can set a fallback in Admin Settings → WhatsApp settings.</p>')+
     waRow('⚪ Invested value ('+kLab+')',inrS(C.inv))+waRow((C.today<0?'🔴':'🟢')+' Today’s MTM (your entry)',sgn(C.today),cls(C.today))+waRow('⚪ Previous total MTM (data before '+dmy(waK.date)+')',sgn(C.prev),cls(C.prev))+waRow((tot<0?'🔴':'🟢')+' Total MTM (auto)',sgn(tot),cls(tot))+waRow('⚪ Current value (auto)',inrS(cur))+recent;
   waShell(host,left,msg);
   bindSeg(host,'wak',function(v){waK.seg=v;waKanwal(host);});
   $('waKDate').onchange=function(){waK.date=this.value||iso(new Date());waKanwal(host);};
   host.querySelectorAll('[data-k]').forEach(function(x){x.oninput=function(){var k=x.dataset.k;waK[k]=x.value.replace(/[^0-9.\-]/g,'');try{localStorage.setItem('MX_KMTM_'+waK.date,JSON.stringify({eq:waK.eq,fno:waK.fno}));}catch(e){}waKanwal(host,k);};});
   if(focusKey){var f=host.querySelector('[data-k="'+focusKey+'"]');if(f){f.focus();var n=f.value.length;try{f.setSelectionRange(n,n);}catch(e){}}}}
-function waCompanies(cur){var cos=uniq(ROWS.map(function(o){return o.company;})).sort();if(cos.indexOf(cur)<0)cur=cos.find(function(c){return /fintech/i.test(c);})||cos[0]||'';return {list:cos,cur:cur};}
+function waCompanies(cur){var cos=uniq(waBase().map(function(o){return o.company;})).sort();if(cos.indexOf(cur)<0)cur=cos.find(function(c){return /fintech/i.test(c);})||cos[0]||'';return {list:cos,cur:cur};}
 function waSel(id,list,cur,lab){return '<label>'+lab+'<select class="sel" id="'+id+'" style="height:36px">'+list.map(function(x){var v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';}).join('')+'</select></label>';}
 function waSeg(host){
-  var c=waCompanies(waS.co);waS.co=c.cur;var cr=ROWS.filter(function(o){return o.company===waS.co;}),fys=uniq(cr.map(function(o){return o.fy;})).sort();if(waS.fy!=='ALL'&&fys.indexOf(waS.fy)<0)waS.fy=fys[fys.length-1]||'';var fyL=waS.fy==='ALL'?'All FY':'FY '+waS.fy;
+  var c=waCompanies(waS.co);waS.co=c.cur;var cr=waBase().filter(function(o){return o.company===waS.co;}),fys=uniq(cr.map(function(o){return o.fy;})).sort();if(waS.fy!=='ALL'&&fys.indexOf(waS.fy)<0)waS.fy=fys[fys.length-1]||'';var fyL=waS.fy==='ALL'?'All FY':'FY '+waS.fy;
   var fr=cr.filter(function(o){return waS.fy==='ALL'||o.fy===waS.fy;}),dts=uniq(fr.map(function(o){return o.iso;})).sort();if(dts.indexOf(waS.date)<0)waS.date=dts[dts.length-1]||'';
   var list=fr.filter(function(o){return o.iso<=waS.date;});
   var SEC=[['FNO','FNO'],['Cash','Equity'],['MCX','MCX'],[null,'Total']].map(function(x){var S=x[0];return {S:S,lab:x[1],fund:waS.date?fundInfo(list,S,waS.date).total:0,avg:capAvg(list,S,'fund'),g:sum(list,function(o){return V(o,S,'gross');}),c:sum(list,function(o){return V(o,S,'chg');}),n:sum(list,function(o){return V(o,S,'net');})};});
@@ -3229,13 +3402,13 @@ function pctS(r){r=num(r);return (r<0?'- ':'+ ')+Math.abs(r).toFixed(2)+'%';}
 var waD={co:'',br:'',brs:[],_brCo:'',date:'',lv:2,ent:null,_k:''};
 function waDaily(host){
   var c=waCompanies(waD.co);waD.co=c.cur;
-  var crCo=ROWS.filter(function(o){return o.company===waD.co;}),dts=uniq(crCo.map(function(o){return o.iso;})).sort();
+  var crCo=waBase().filter(function(o){return o.company===waD.co;}),dts=uniq(crCo.map(function(o){return o.iso;})).sort();
   var brList=uniq(crCo.map(function(o){return o.demat;})).filter(function(x){return x&&x!=='Not available';}).sort();
   /* Nov-2026: broker ticks (several brokers together = one combined message); last ticks remembered per company */
   if(waD._brCo!==waD.co){waD._brCo=waD.co;try{waD.brs=JSON.parse(localStorage.getItem('MX_WA_BR|'+waD.co)||'[]');}catch(e){waD.brs=[];}}
   waD.brs=(waD.brs||[]).filter(function(x){return brList.indexOf(x)>=0;});
   var brOn=waD.brs.length>0&&waD.brs.length<brList.length;
-  waD.br=brOn?waD.brs.slice().sort().join(' + '):'';
+  waD.br=brOn?waD.brs.slice().sort().join(' + '):(!waIgn&&F.demat.size&&brList.length?brList.join(' + '):'');waD._nar=!waIgn&&waFiltOn();
   var cr=brOn?crCo.filter(function(o){return waD.brs.indexOf(o.demat)>=0;}):crCo;
   if(!waD.date)waD.date=dts[dts.length-1]||iso(new Date());
   var d=waD.date,inCsv=dts.indexOf(d)>=0,lastCsv=dts.filter(function(x){return x<=d;}).pop()||'',map=msgNames();
@@ -3260,15 +3433,16 @@ function waDaily(host){
     Object.keys(se).forEach(function(k){var o=keyRow[k],e=se[k];if(!o)return;var f=num(e.f),q=num(e.e),m=num(e.m);if(!f&&!q&&!m)return;
       virt.push({company:waD.co,trader:o.trader,researcher:o.researcher,portfolio:o.portfolio,demat:o.demat,iso:xd,mkey:xd.slice(0,7),fy:fyOf(new Date(xd+'T00:00:00')),net:f+q+m,fund:0,_v:1,seg:{FNO:{net:f,gross:0,chg:0},Cash:{net:q,gross:0,chg:0},MCX:{net:m,gross:0,chg:0}}});});}}
   var fy=fyOf(new Date(d+'T00:00:00'))||(crCo.find(function(o){return o.iso===lastCsv;})||{}).fy||'',mk=d.slice(0,7);
+  var fd=inCsv?d:(lastCsv||d);
   var all=crUp.concat(virt),T=all.filter(function(o){return o.iso===d;}),M=all.filter(function(o){return o.mkey===mk;}),Y=all.filter(function(o){return o.fy===fy;});
   var csv=function(l){return l.filter(function(o){return !o._v;});};
   var tn=function(l){return sum(l,function(o){return o.net;});},sn=function(l,S){return sum(l,function(o){return o.seg[S].net;});};
-  var TF=fundInfo(crUp,null,d).total,segF=function(S){return fundInfo(crUp,S,d).total;};
+  var TF=fundInfo(crUp,null,fd).total,segF=function(S){return fundInfo(crUp,S,fd).total;};
   var avgF=function(l){var a=capAvg(csv(l),null,'fund');return a||TF;};
   var roi=function(v,f){return f?v/f*100:0;};
   var td=tn(T),tm=tn(M),ty=tn(Y),rT=roi(td,TF),rM=roi(tm,avgF(M)),rY=roi(ty,avgF(Y));
   /* individual with ROI */
-  var nameFund={};groupBy(crUp,function(o){return msgName(o,map);}).forEach(function(l,n){nameFund[n]={l:l,f:fundInfo(l,null,d).total};});
+  var nameFund={};groupBy(crUp,function(o){return msgName(o,map);}).forEach(function(l,n){nameFund[n]={l:l,f:fundInfo(l,null,fd).total};});
   var ind=function(l,S,period){var m={};l.forEach(function(o){var v=o.seg[S].net;if(!v)return;var n=msgName(o,map);m[n]=(m[n]||0)+v;});
     return Object.keys(m).map(function(n){var nf=nameFund[n]||{l:[],f:0},f=nf.f;if(period&&nf.l.length){var pl=nf.l.filter(function(o){return period==='m'?o.mkey===mk:o.fy===fy;});f=capAvg(pl,null,'fund')||f;}return [n,m[n],f>0?roi(m[n],f):null];}).filter(function(x){return Math.round(x[1])!==0;}).sort(function(a,b){return b[1]-a[1];});};
   var SG=[['FNO','⚫','FNO'],['Cash','🟤','Equity'],['MCX','🟣','MCX']],LINE='━━━━━━━━━━━━━━━━━';
@@ -3280,14 +3454,14 @@ function waDaily(host){
   var hdr='*📅 Date:* '+(d?dLong(d):'-')+' | 🏢 *'+coCode(waD.co)+'*'+(waD.br?' | 🏦 *'+waD.br+'*':'');
   var altMsg=null;
   var e3=function(v){return Math.round(v)>0?'🟢':Math.round(v)<0?'🔴':'⚪';},vp=function(v,r){return rz(v)?sgn(v)+' '+(r==null?NOF:'('+pctS(r)+')'):'0 (0.00%)';};
-  if(nmL.length===1&&SGa.length===1){var s1=SGa[0];
-    altMsg=[hdr,'👤 *Trader: '+nmL[0]+'* ('+s1[2]+')',LINE,(Math.round(td)>0?'✅ *Day Status:* PROFIT':Math.round(td)<0?'❌ *Day Status:* LOSS':'⏸️ *Day Status:* NO TRADE'),
-      '• *Today\'s P&L* = '+vp(td,rT),'• *Total MTD* = '+vp(tm,rM),'• *Total YTD* = '+vp(ty,rY)];}
-  else if(nmL.length===1&&SGa.length>1){
-    altMsg=[hdr,'','👤 *Trader: '+nmL[0]+'*'];
-    SGa.forEach(function(x){var S=x[0],fT=segF(S),vT=sn(T,S),vM=sn(M,S),vY=sn(Y,S),fM=capAvg(csv(M),S,'fund')||fT,fY=capAvg(csv(Y),S,'fund')||fT;
-      altMsg.push('','📈 *'+x[2]+'*',e3(vT)+' *Today* → '+vp(vT,roi(vT,fT)),e3(vM)+' *MTD* → '+vp(vM,roi(vM,fM)),e3(vY)+' *YTD* → '+vp(vY,roi(vY,fY)));});
-    altMsg.push('','📊 *TOTAL – '+coCode(waD.co)+(waD.br?' ('+waD.br+')':'')+'*',e3(td)+' *Today* → '+vp(td,rT),e3(tm)+' *MTD* → '+vp(tm,rM),e3(ty)+' *YTD* → '+vp(ty,rY));}
+  /* Nov-2026: one trader (1 or more segments) = same style as Lokesh; % on that trader's OWN fund; no fund = (fund not in CSV); TOTAL only for 2+ segments */
+  if(nmL.length===1&&SGa.length>=1){var tnm=nmL[0],isT=function(o){return msgName(o,map)===tnm;},tUp=crUp.filter(isT),Tt=T.filter(isT),Mt=M.filter(isT),Yt=Y.filter(isT);
+    var rN=function(v,f){return f>0?v/f*100:null;},tFund=function(S){return fundInfo(tUp,S,fd).total;},tAvg=function(l,S,f0){return capAvg(csv(l),S,'fund')||f0;};
+    altMsg=[hdr,'','👤 *Trader: '+tnm+'*'];
+    SGa.forEach(function(x){var S=x[0],fT=tFund(S),vT=sn(Tt,S),vM=sn(Mt,S),vY=sn(Yt,S),fM=tAvg(Mt,S,fT),fY=tAvg(Yt,S,fT);
+      altMsg.push('','📈 *'+x[2]+'*','',e3(vT)+' *Today* → '+vp(vT,rN(vT,fT)),e3(vM)+' *MTD* → '+vp(vM,rN(vM,fM)),e3(vY)+' *YTD* → '+vp(vY,rN(vY,fY)));});
+    if(SGa.length>1){var fA=tFund(null),dT=tn(Tt),dM=tn(Mt),dY=tn(Yt);
+      altMsg.push('','📊 *TOTAL – '+coCode(waD.co)+(waD.br?' ('+waD.br+')':'')+'*','',e3(dT)+' *Today* → '+vp(dT,rN(dT,fA)),e3(dM)+' *MTD* → '+vp(dM,rN(dM,tAvg(Mt,null,fA))),e3(dY)+' *YTD* → '+vp(dY,rN(dY,tAvg(Yt,null,fA))));}}
   var out=[hdr,LINE,(Math.round(td)>0?'✅ *Day Status:* PROFIT':Math.round(td)<0?'❌ *Day Status:* LOSS':'⏸️ *Day Status:* NO TRADE'),'',
     dot(td)+' • *Today\'s P&L* = '+amt(td,rT),dot(tm)+' • *Total MTD* = '+amt(tm,rM),dot(ty)+' • *Total YTD* = '+amt(ty,rY),'','*📊 Segment Today\'s P&L*',''];
   SGa.forEach(function(x){var v=sn(T,x[0]);out.push(x[1]+' • *'+x[2]+'* = '+dot(v)+' '+amt(v,roi(v,segF(x[0]))));});
@@ -3312,21 +3486,21 @@ function waDaily(host){
     var enRep=function(p){var t=String(p.o&&p.o.trader||'').trim().toLowerCase(),x=(window.MINIX_PROV_REPS||[]).find(function(r){return String(r.report_date||'').slice(0,10)===d&&String(r.trader_name||'').trim().toLowerCase()===t;});if(!x)return null;var ch=num(x.fno_charges)+num(x.cash_charges)+num(x.mcx_charges),mg=num(x.margin_utilized);return {mg:mg?String(mg):'',ch:ch?String(Math.round(ch*100)/100):''};};
     if(!waD.ent)waD.ent={};
     var rowsH=people.map(function(p){var e=waD.ent[p.key]||(waD.ent[p.key]={});var rp=enRep(p);if(rp){if(e.mg===undefined)e.mg=rp.mg;if(e.ch===undefined)e.ch=rp.ch;}var n=num(e.f)+num(e.e)+num(e.m);return '<tr data-ek="'+esc(p.key)+'"><td>'+esc(p.name)+'</td><td class="n">'+short(p.fund)+'</td>'+enInp('mg',e)+['f','e','m'].map(function(s){return '<td><input class="wa-in en" style="height:28px;font-size:12.5px;text-align:right;min-width:90px" inputmode="decimal" data-s="'+s+'" value="'+esc(e[s]||'')+'"></td>';}).join('')+enInp('ch',e)+'<td class="n en-net '+cls(n)+'">'+inrS(n)+'</td><td class="n en-roi '+cls(n)+'">'+pctS(roi(n,p.fund))+'</td></tr>';}).join('');
-    entH='<div class="card" style="padding:10px 12px;margin-bottom:8px;border-color:var(--warn)"><div class="card-h" style="margin-bottom:4px"><h2>Today’s entry – '+dmy(d)+'</h2><div class="tools"><button type="button" class="btn sm primary" id="enSave">Save</button><button type="button" class="btn sm" id="enPasteBtn">📋 Paste from Excel</button><button type="button" class="btn sm" id="enHideBtn" title="Hide traders who have left">🙈 Hide…</button><button type="button" class="btn sm" id="enClear">Clear</button></div><p>'+dmy(d)+' is not in the CSV yet. Write each trader’s Net (after charges). Total fund comes from the CSV ('+(lastCsv?dmy(lastCsv):'-')+'). Net Amt and ROI are automatic. Tip: copy Trader…Total Charges (with header) from Excel and press Ctrl+V in any box.</p></div>'+'<div id="enPasteBox" style="display:none;margin:6px 0 8px"><textarea id="enPasteTa" class="wa-in" style="width:100%;height:110px;font-family:monospace;font-size:12px" placeholder="Paste the Excel block here (Ctrl+V) – Trader | Total Margin | FNO | Equity | MCX | Total Charges"></textarea><div style="margin-top:6px;display:flex;gap:6px"><button type="button" class="btn sm primary" id="enPasteApply">Apply</button><button type="button" class="btn sm" id="enPasteCancel">Cancel</button></div></div>'+
+    entH='<div class="card" style="padding:10px 12px;margin-bottom:8px;border-color:var(--warn)"><div class="card-h" style="margin-bottom:4px"><h2>Today’s entry – '+dmy(d)+'</h2><div class="tools"><button type="button" class="btn sm primary" id="enSave">Save</button><button type="button" class="btn sm" id="enPasteBtn">📋 Paste from Excel</button><button type="button" class="btn sm" id="enHideBtn" title="Hide traders who have left">🙈 Hide…</button><button type="button" class="btn sm" id="enClear">Clear</button></div><p style="color:var(--warn);font-weight:600;margin-bottom:4px">Fund as of '+(lastCsv?dmy(lastCsv):'-')+' (CSV last) – WhatsApp % is on this fund.</p><p>'+dmy(d)+' is not in the CSV yet. Write each trader’s Net (after charges). Total fund comes from the CSV ('+(lastCsv?dmy(lastCsv):'-')+'). Net Amt and ROI are automatic. Tip: copy Trader…Total Charges (with header) from Excel and press Ctrl+V in any box.</p></div>'+'<div id="enPasteBox" style="display:none;margin:6px 0 8px"><textarea id="enPasteTa" class="wa-in" style="width:100%;height:110px;font-family:monospace;font-size:12px" placeholder="Paste the Excel block here (Ctrl+V) – Trader | Total Margin | FNO | Equity | MCX | Total Charges"></textarea><div style="margin-top:6px;display:flex;gap:6px"><button type="button" class="btn sm primary" id="enPasteApply">Apply</button><button type="button" class="btn sm" id="enPasteCancel">Cancel</button></div></div>'+
       '<div class="tbl-wrap" style="max-height:340px"><table class="tbl"><thead><tr><th>Trader</th><th class="n">Total fund</th><th class="n">Total Margin</th><th class="n">FNO (₹)</th><th class="n">Equity (₹)</th><th class="n">MCX (₹)</th><th class="n">Total Charges</th><th class="n">Net Amt</th><th class="n">ROI</th></tr></thead><tbody>'+rowsH+'</tbody><tfoot><tr><td><b>Total</b></td><td class="n"><b>'+short(sum(people,function(p){return p.fund;}))+'</b></td><td class="n" id="enTmg"></td><td class="n" id="enTf"></td><td class="n" id="enTe"></td><td class="n" id="enTm"></td><td class="n" id="enTch"></td><td class="n" id="enTn"></td><td class="n" id="enTr"></td></tr></tfoot></table></div><p class="muted" id="enMsg" style="font-size:12px;margin-top:6px"></p></div>';}
   var histH='';(function(){var lc=dts.length?dts[dts.length-1]:'';if(!lc)return;var tdy=iso(new Date()),rowsH='',ns=0;
     for(var x=isoAdd(lc,1);x<=tdy;x=isoAdd(x,1)){if(window.minixHolidayInfo&&window.minixHolidayInfo(x))continue;var se=dplGet(waD.co,x),net=null;
-      if(se){net=0;Object.keys(se).forEach(function(k){var o=keyRow[k];if(waD.br&&!o)return;var e=se[k];net+=num(e.f)+num(e.e)+num(e.m);});}else ns++;
+      if(se){net=0;Object.keys(se).forEach(function(k){var o=keyRow[k];if((waD.br||waD._nar)&&!o)return;var e=se[k];net+=num(e.f)+num(e.e)+num(e.m);});}else ns++;
       rowsH+='<tr data-hd="'+x+'" style="cursor:pointer'+(x===d?';font-weight:700':'')+'"><td>'+dmy(x)+'</td><td>'+(se?'✅ Saved':'❌ Not saved')+'</td><td class="n '+(net!==null?cls(net):'')+'">'+(net!==null?inrS(net):'–')+'</td></tr>';}
     if(!rowsH)return;
     histH='<details class="card" style="padding:10px 12px;margin-bottom:8px"'+(ns?' open':'')+'><summary style="cursor:pointer;font-weight:600">Saved entries – '+esc(coCode(waD.co))+(waD.br?' – '+esc(waD.br):'')+' (CSV last: '+dmy(lc)+')'+(ns?' · '+ns+' not saved':'')+'</summary><div class="tbl-wrap" style="max-height:220px;margin-top:6px"><table class="tbl"><thead><tr><th>Date</th><th>Status</th><th class="n">Net (entry)</th></tr></thead><tbody>'+rowsH+'</tbody></table></div><p class="muted" style="font-size:11.5px;margin-top:6px">Click a date to open that day’s entry.</p></details>';})();
   if(inCsv){var svE=dplGet(waD.co,d);if(svE&&Object.keys(svE).length){
     var csvN={},csvNm={};cr.filter(function(o){return o.iso===d;}).forEach(function(o){var k=o.trader+'|'+o.researcher;csvN[k]=(csvN[k]||0)+num(o.net);csvNm[k]=msgName(o,map);});
-    var tE=0,tC=0,svRows=Object.keys(svE).filter(function(k){return !waD.br||keyRow[k];}).map(function(k){var e=svE[k],en=num(e.f)+num(e.e)+num(e.m),cn=csvN[k]||0;tE+=en;tC+=cn;return {k:k,nm:csvNm[k]||k.split('|')[0],e:e,en:en,cn:cn};}).sort(function(a,b){return a.nm.localeCompare(b.nm);});
+    var tE=0,tC=0,svRows=Object.keys(svE).filter(function(k){return !(waD.br||waD._nar)||keyRow[k];}).map(function(k){var e=svE[k],en=num(e.f)+num(e.e)+num(e.m),cn=csvN[k]||0;tE+=en;tC+=cn;return {k:k,nm:csvNm[k]||k.split('|')[0],e:e,en:en,cn:cn};}).sort(function(a,b){return a.nm.localeCompare(b.nm);});
     entH='<details class="card" style="padding:10px 12px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Saved manual entry – '+dmy(d)+' ('+svRows.length+' traders) · CSV is final</summary><div class="tbl-wrap" style="max-height:300px;margin-top:6px"><table class="tbl"><thead><tr><th>Trader</th><th class="n">Total Margin</th><th class="n">FNO</th><th class="n">Equity</th><th class="n">MCX</th><th class="n">Total Charges</th><th class="n">Entry Net</th><th class="n">CSV Net</th><th class="n">Diff (CSV − Entry)</th></tr></thead><tbody>'+
       svRows.map(function(r){var df=r.cn-r.en;return '<tr><td>'+esc(r.nm)+'</td><td class="n">'+(r.e.mg?inrS(num(r.e.mg)):'')+'</td><td class="n">'+inrS(num(r.e.f))+'</td><td class="n">'+inrS(num(r.e.e))+'</td><td class="n">'+inrS(num(r.e.m))+'</td><td class="n">'+(r.e.ch?inrS(num(r.e.ch)):'')+'</td><td class="n '+cls(r.en)+'">'+inrS(r.en)+'</td><td class="n '+cls(r.cn)+'">'+inrS(r.cn)+'</td><td class="n '+(Math.abs(df)>=1?cls(df):'')+'">'+inrS(df)+'</td></tr>';}).join('')+
       '</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td></td><td class="n"><b>'+inrS(tE)+'</b></td><td class="n"><b>'+inrS(tC)+'</b></td><td class="n"><b>'+inrS(tC-tE)+'</b></td></tr></tfoot></table></div><p class="muted" style="font-size:11.5px;margin-top:6px">Only for reference. Tables, charts and this message use the CSV.</p></details>';}}
-  var left='<div class="wa-ctl">'+waSel('waDCo',c.list,waD.co,'Company')+(brList.length>1?'<label>Broker<span style="display:flex;gap:10px;align-items:center;height:36px;flex-wrap:wrap">'+brList.map(function(b){var on=!brOn||waD.brs.indexOf(b)>=0;return '<span style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;font-weight:400"><input type="checkbox" class="wa-brc" value="'+esc(b)+'"'+(on?' checked':'')+'>'+esc(b)+'</span>';}).join('')+'<button type="button" class="btn sm" id="waBrAll">All</button></span></label>':'')+'<label>Date<input class="wa-in" type="date" id="waDDt" value="'+d+'"></label><label>Financial year<input class="wa-in" value="'+esc(fy)+' (YTD)" readonly></label>'+'</div>'+(typeof window.minixProvCardHtml==='function'?window.minixProvCardHtml(d,waD.co):'')+histH+entH+
+  var left='<div class="wa-ctl">'+waSel('waDCo',c.list,waD.co,'Company')+(brList.length>1?'<div class="wa-lbl">Broker<div class="ms wa-brms'+(brOn?' active':'')+(waD._brOpen?' open':'')+'" id="waBrMs"><button type="button" id="waBrBtn"><span class="v">'+esc(brOn?brList.filter(function(b){return waD.brs.indexOf(b)>=0;}).join(' + '):'All ('+brList.length+')')+'</span>'+CHEVRON+'</button><div class="ms-pop" onclick="event.stopPropagation()"><div class="ms-list">'+brList.map(function(b){var on=!brOn||waD.brs.indexOf(b)>=0;return '<label><input type="checkbox" class="wa-brc" value="'+esc(b)+'"'+(on?' checked':'')+'><span>'+esc(b)+'</span></label>';}).join('')+'</div><div class="ms-foot"><button type="button" data-a="all">Select all</button><button type="button" data-a="none">Clear</button><button type="button" data-a="done">Done</button></div></div></div></div>':'')+'<label>Date<input class="wa-in" type="date" id="waDDt" value="'+d+'"></label><label>Financial year<input class="wa-in" value="'+esc(fy)+' (YTD)" readonly></label>'+'</div>'+(typeof window.minixProvCardHtml==='function'?window.minixProvCardHtml(d,waD.co):'')+histH+entH+
     '<div class="grid g3" style="gap:8px">'+
       '<div class="card" style="padding:10px 12px"><div class="card-h" style="margin-bottom:4px"><h2>Today’s summary ('+esc(coCode(waD.co))+')</h2></div>'+waRow('Total fund',short(TF))+waRow('Today’s P&amp;L',amt(td,rT),cls(td))+waRow('Total MTD',amt(tm,rM),cls(tm))+waRow('Total YTD',amt(ty,rY),cls(ty))+'</div>'+
       '<div class="card" style="padding:10px 12px"><div class="card-h" style="margin-bottom:4px"><h2>Segment today’s P&amp;L</h2></div>'+SG.map(function(x){var v=sn(T,x[0]);return waRow(x[1]+' '+x[2]+' <small class="muted">'+short(segF(x[0]))+'</small>',amt(v,roi(v,segF(x[0]))),cls(v));}).join('')+'</div>'+
@@ -3336,8 +3510,11 @@ function waDaily(host){
   waShell(host,left,msg);
   $('waDCo').onchange=function(){waD.co=this.value;waD.br='';waD._brCo='';waD.date='';waD._k='';waDaily(host);};
   var brSave=function(l){waD.brs=l;try{localStorage.setItem('MX_WA_BR|'+waD.co,JSON.stringify(l));}catch(e){}waDaily(host);};
-  host.querySelectorAll('input.wa-brc').forEach(function(x){x.onchange=function(){var l=[];host.querySelectorAll('input.wa-brc').forEach(function(y){if(y.checked)l.push(y.value);});if(!l.length||l.length===brList.length)l=[];brSave(l);};});
-  if($('waBrAll'))$('waBrAll').onclick=function(){brSave([]);};
+  var brMs=$('waBrMs');waD._brOpen=false;
+  if(brMs){var brChk=function(){return Array.prototype.slice.call(brMs.querySelectorAll('input.wa-brc:checked')).map(function(y){return y.value;});},brCur=function(){var l=brChk();return l.length===brList.length?[]:l;};
+    $('waBrBtn').onclick=function(e){e.stopPropagation();var o=brMs.classList.contains('open');D.querySelectorAll('.ms.open').forEach(function(x){x.classList.remove('open');});if(!o)brMs.classList.add('open');};
+    brMs.querySelectorAll('input.wa-brc').forEach(function(x){x.onchange=function(){if(!brChk().length)return;waD._brOpen=true;brSave(brCur());};});
+    brMs.querySelector('.ms-foot').onclick=function(e){var a=e.target.dataset.a;if(a==='all'){waD._brOpen=true;brSave([]);}else if(a==='none'){brMs.querySelectorAll('input.wa-brc').forEach(function(y){y.checked=false;});}else if(a==='done'){brMs.classList.remove('open');brSave(brCur());}};}
   host.querySelectorAll('tr[data-hd]').forEach(function(r){r.onclick=function(){waD.date=r.dataset.hd;waDaily(host);};});
   $('waDDt').onchange=function(){waD.date=this.value;waDaily(host);};
   if(!inCsv){
@@ -3417,6 +3594,23 @@ var ovChart='day',ovSeries='Net',ovPie='chg',ovBot='top',ovHw='top',ovHr='6',ovR
 /* Company split in the Net P&L card: net, ROI and trading days per company. */
 function coLines(rows){var g=groupBy(rows,function(o){return o.company;});var ks=Array.from(g.keys()).sort(function(a,b){return a<b?-1:1;});if(!ks.length)return '';
   return '<div class="co-lines">'+ks.map(function(c){var st=stats(g.get(c),GSEG);return '<div class="co-line"><span class="co-n">'+esc(c.replace(' Pvt Ltd',''))+'</span><b class="num '+cls(st.net)+'">'+short(st.net)+'</b><span class="co-m">ROI <b class="'+cls(st.roi)+'">'+pct(st.roi)+'</b> · '+plural(st.days,'day')+'</span></div>';}).join('')+'</div>';}
+/* Dec-2026: Demat summary + Charges summary cards on the main Dashboard (follow top filter + segment) */
+var ovChS='type';
+function ovDmHtml(){return '<div class="card"><div class="card-h"><h2>Demat summary</h2><p>Each demat account · follows the top filter and segment</p></div><div id="ovDm"></div></div>'+
+  '<div class="card"><div class="card-h"><h2>Charges summary</h2><div class="tools">'+tabs('ovchs',[['type','By type'],['co','By company'],['sg','By segment']],ovChS)+'</div></div><div id="ovChS"></div></div>';}
+function ovDmFill(el,rows){
+  var cs=function(t){return String(t||'').split(', ').map(coShort).join(', ');};
+  var h=$('ovDm');if(h){var dm=peopleRows(rows,'demat').filter(function(r){return r.tfund||r.fund||Math.round(r.gross)||Math.round(r.chg)||Math.round(r.net);});dm.forEach(function(r){r.company=cs(r.company);});
+    var s=stats(rows,GSEG),tot={name:'Total',company:'',ntr:uniq(rows.map(function(o){return o.trader;})).length,tfund:fundInfo(rows,GSEG).total,fund:s.fund,gross:s.gross,chg:s.chg,net:s.net,roi:s.roi};
+    table(h,{id:'ov-demat',title:'Demat summary',search:false,defaultSort:{key:'net',dir:-1},columns:[{key:'name',label:'Demat'},{key:'company',label:'Company'},{key:'ntr',label:'Traders',type:'int'},{key:'tfund',label:'Total fund',type:'money',plain:1},{key:'fund',label:'Avg fund',type:'money',plain:1},{key:'gross',label:'Gross',type:'money'},{key:'chg',label:'Charges',type:'money',plain:1},{key:'net',label:'Net P&L',type:'money'},{key:'roi',label:'ROI',type:'pct'}],rows:dm,total:tot});}
+  var c=$('ovChS');if(c){var S=GSEG,chOf=function(o,k){return S?o.seg[S].ch[k]:o.seg.FNO.ch[k]+o.seg.Cash.ch[k]+o.seg.MCX.ch[k];};
+    var tc=sum(rows,function(o){return V(o,S,'chg');}),af=capAvg(rows,S,'fund');
+    var mk=function(n,v,f){return {name:n,amt:v,share:tc?v/tc*100:0,ofund:f?v/f*100:0};},L=[];
+    if(ovChS==='type'){var det=0;CHG.forEach(function(x){var v=sum(rows,function(o){return chOf(o,x[0]);});det+=v;if(Math.round(v))L.push(mk(x[1],v,af));});if(Math.round(tc-det))L.push(mk('Other / rounding',tc-det,af));}
+    else if(ovChS==='co'){groupBy(rows,function(o){return o.company;}).forEach(function(l,k){var v=sum(l,function(o){return V(o,S,'chg');});if(Math.round(v))L.push(mk(coShort(k),v,capAvg(l,S,'fund')));});}
+    else{(S?[S]:SEGS).forEach(function(x){var v=sum(rows,function(o){return o.seg[x].chg;});if(Math.round(v))L.push(mk(SEGNAME[x],v,capAvg(rows,x,'fund')));});}
+    table(c,{id:'ov-chs-'+ovChS,title:'Charges summary – '+({type:'by type',co:'by company',sg:'by segment'})[ovChS],search:false,defaultSort:{key:'amt',dir:-1},columns:[{key:'name',label:ovChS==='type'?'Charge':ovChS==='co'?'Company':'Segment'},{key:'amt',label:'Amount',type:'money',plain:1},{key:'share',label:'% of total',type:'pct',plain:1},{key:'ofund',label:'% of avg fund',type:'pct',plain:1}],rows:L,total:mk('Total charges',tc,af)});}
+  bindSeg(el,'ovchs',function(v){ovChS=v;render();});}
 R.overview=function(el,rows){
   var s=stats(rows,GSEG),fi=fundInfo(rows,GSEG),dates=Object.keys(s.dn).sort(),from=dates[0],to=dates[dates.length-1],nb=niftyBank(rows),comps=Object.keys(fi.byCompany).sort();
   var segS=SEGS.map(function(S){return [S,stats(rows,S)];});
@@ -3433,13 +3627,13 @@ R.overview=function(el,rows){
     wr:{title:'Trader win rate',how:'One day per trader per date. Win = net above zero; loss = below zero.',rows:[['Winning trader-days',s.pos.toLocaleString('en-IN')],['Losing trader-days',s.neg.toLocaleString('en-IN')]],total:['Win rate',pct(s.win,1)]},
     dv:{title:'Dividend received',how:'Sum of the Dividend Received column. Not added to Net P&L.',rows:[['Dividend',money(s.div)]],total:['Dividend received',money(s.div)]}};
   var fsplit=function(f){return comps.map(function(c){return c.replace(' Pvt Ltd','').replace('Minix ','')+' '+short(f(c));}).join(' · ');};
-  el.innerHTML='<div class="grid g21 tight"><div class="card hero sm'+(heroLblOff()?' hlbl-off':'')+(window.HFULL?' cfull hfull':'')+'"><div class="hero-l"><div class="lbl">Net P&amp;L after charges · '+segLabel()+'</div><div class="big num '+cls(s.net)+'">'+short(s.net)+'</div><div class="sub"><span>ROI <b class="'+cls(s.roi)+'">'+pct(s.roi)+'</b></span><span>Avg fund <b>'+short(s.fund)+'</b></span></div>'+coLines(rows)+'<div class="sub"><span class="gain">'+plural(s.dpos,'profit day')+'</span><span class="loss">'+plural(s.dneg,'loss day')+'</span><span>'+plural(s.days,'total day')+'</span></div><div class="meta">'+(from?dmy(from)+' to '+dmy(to)+' · ':'')+plural(s.traders,'trader')+'</div></div><div class="hero-r"><div class="hctb"><button type="button" class="btn sm" id="hLbl" title="Show or hide the numbers on the chart">Labels: '+(heroLblOff()?'Off':'On')+'</button><button type="button" class="btn sm" id="hFs" title="'+(window.HFULL?'Exit full screen (Esc)':'Full screen')+'">'+(window.HFULL?'✕':'⛶')+'</button></div><div class="chart" id="ovCurve"></div></div></div>'+
+  el.innerHTML='<div class="grid g21 tight"><div class="card hero sm'+(heroLblOff()?' hlbl-off':'')+(window.HFULL?' cfull hfull':'')+'"><div class="hero-l"><div class="lbl">Net P&amp;L after charges · '+segLabel()+'</div><div class="big num '+cls(s.net)+'">'+short(s.net)+'</div><div class="sub"><span>ROI <b class="'+cls(s.roi)+'">'+pct(s.roi)+'</b></span><span>Avg fund <b>'+short(s.fund)+'</b></span></div>'+coLines(rows)+'<div class="sub"><span class="gain">'+plural(s.dpos,'profit day')+'</span><span class="loss">'+plural(s.dneg,'loss day')+'</span><span>'+plural(s.days,'total day')+'</span></div><div class="meta">'+(from?dmy(from)+' to '+dmy(to)+' · ':'')+plural(s.traders,'trader')+'</div></div><div class="hero-r">'+(window.HFULL?heroKpis(rows,s,from,to):'')+'<div class="hctb">'+heroRng()+(comps.length>1?[['all','Combined']].concat(comps.map(function(c){return [c,c.replace(' Pvt Ltd','').replace('Minix ','')];})).map(function(b){return '<button type="button" class="btn sm hco'+((window.HCO||'all')===b[0]?' on':'')+'" data-hco="'+esc(b[0])+'">'+esc(b[1])+'</button>';}).join(''):'')+'<button type="button" class="btn sm" id="hLbl" title="Show or hide the numbers on the chart">Labels: '+(heroLblOff()?'Off':'On')+'</button><button type="button" class="btn sm" id="hFs" title="'+(window.HFULL?'Exit full screen (Esc)':'Full screen')+'">'+(window.HFULL?'✕':'⛶')+'</button></div><div class="chart" id="ovCurve"></div></div></div>'+
     '<div class="card fs-mini"><div class="card-h"><h2>Fund summary</h2></div><div class="fsr"><span>Total fund</span><b>'+short(fi.total)+'</b></div><small>'+fsplit(function(c){return fi.byCompany[c];})+'</small><div class="fsr"><span>+ Net P&amp;L</span><b class="'+cls(s.net)+'">'+short(s.net)+'</b></div><div class="fsr hl"><span>= Net fund</span><b>'+short(fi.total+s.net)+'</b></div><small>'+fsplit(function(c){return fi.byCompany[c]+(compNet[c]||0);})+'</small><div class="mkt3"><span>Nifty 50 <b class="'+cls(idxChg('Nifty 50',last))+'">'+pct(idxChg('Nifty 50',last)||0)+'</b></span><span>Bank Nifty <b class="'+cls(idxChg('Nifty Bank',last))+'">'+pct(idxChg('Nifty Bank',last)||0)+'</b></span><span>Minix today <b class="'+cls(ls.net)+'">'+pct(fi.total?ls.net/fi.total*100:0)+'</b></span></div></div></div>'+
     '<div class="kpis k9">'+kpiC('tf','Total fund',short(fi.total),'')+kpiC('af','Average fund',short(s.fund),'')+kpiC('mu','Margin used',short(s.util),pct(s.utilPct,1)+' of fund')+kpiC('gr','Gross P&amp;L',short(s.gross),'',cls(s.gross))+kpiC('ch','Charges',short(s.chg),'')+kpiC('np','Net P&amp;L',short(s.net),'',cls(s.net))+kpiC('roi','ROI on fund',pct(s.roi),'',cls(s.roi))+kpiC('wr','Win rate',pct(s.win,1),'')+kpiC('dv','Dividend',short(s.div),'Not in net')+'</div>'+
     '<div class="card" id="ovMkt"></div>'+
     '<div class="grid g21 tight"><div class="card"><div class="card-h"><h2 id="ovChT"></h2><div class="tools">'+tabs('ovch',[['day','By day'],['t30','Last 30 days'],['mon','Monthly'],['wk','Weekly']],ovChart)+'</div></div><div id="ovCh"></div></div>'+
     '<div class="card"><div class="card-h"><h2>Win ratio summary</h2></div><table class="tbl calc"><tbody><tr><td>Winning trader-days</td><td class="n gain">'+s.pos.toLocaleString('en-IN')+'</td></tr><tr><td>Losing trader-days</td><td class="n loss">'+s.neg.toLocaleString('en-IN')+'</td></tr><tr><td>Win rate</td><td class="n"><b>'+pct(s.win,2)+'</b></td></tr><tr><td>Average win / average loss</td><td class="n"><span class="gain">'+short(s.avgWin)+'</span> / <span class="loss">'+short(s.avgLoss)+'</span></td></tr><tr><td>Firm profit / loss days</td><td class="n"><span class="gain">'+s.dpos+'</span> / <span class="loss">'+s.dneg+'</span></td></tr><tr><td>Best day</td><td class="n gain">'+(s.best?short(s.best.v)+' · '+dmy(s.best.d):'–')+'</td></tr><tr><td>Worst day</td><td class="n loss">'+(s.worst?short(s.worst.v)+' · '+dmy(s.worst.d):'–')+'</td></tr></tbody></table></div></div>'+
-    '<div class="card"><div class="card-h"><h2>Capital utilization</h2><p>Used % = average margin used ÷ average fund</p></div><div class="cu-wrap"><div id="ovCUt"></div><div class="chart" id="ovCUc"></div></div></div>'+
+    '<div class="card"><div class="card-h"><h2>Capital utilization</h2><p>Used % = average margin used ÷ average fund<span id="ovCUn"></span></p></div><div class="cu-wrap"><div id="ovCUt"></div><div class="chart" id="ovCUc"></div></div></div>'+
     '<div class="grid g2 tight"><div class="card"><div class="card-h"><h2>Traders – active, idle, stopped</h2><p id="ovTAp"></p></div><div id="ovTA"></div><div id="ovTAn"></div></div><div class="card"><div class="card-h"><h2>Profit vs loss traders</h2></div><div id="ovPL"></div></div></div>'+
     '<div class="grid g2 tight"><div class="card"><div class="card-h"><h2>Company comparison – who is ahead</h2></div><div id="ovCo"></div></div><div class="card"><div class="card-h"><h2>FY vs FY – short</h2></div><div id="ovFy"></div></div></div>'+
     '<div class="grid g2 tight"><div class="card"><div class="card-h"><h2>Weekly ranking</h2><div class="tools">'+tabs('ovrkw',[['trader','Traders'],['portfolio','Portfolio']],ovRk.kw)+'<select class="sel" id="ovRkWs"></select></div></div><div id="ovRkW"></div></div><div class="card"><div class="card-h"><h2>Monthly ranking</h2><div class="tools">'+tabs('ovrkm',[['trader','Traders'],['portfolio','Portfolio']],ovRk.km)+'<select class="sel" id="ovRkMs"></select></div></div><div id="ovRkM"></div></div></div>'+
@@ -3450,8 +3644,14 @@ R.overview=function(el,rows){
     '<div class="card"><div class="card-h"><h2 id="ovBotT"></h2><div class="tools">'+tabs('ovbot',[['top','Top 5'],['bot','Bottom 5'],['al','Alerts']],ovBot)+'</div></div><div id="ovBot"></div></div>'+
     '<div class="grid g2 tight"><div class="card"><div class="card-h"><h2>Fund flow</h2><p>Opening → added → withdrawn → closing → net P&amp;L → net fund</p></div><div class="chart" id="ovFlow"></div></div>'+
     '<div class="card"><div class="card-h"><h2 id="ovPieT"></h2><div class="tools">'+tabs('ovpie',[['chg','Charges'],['co','Company'],['sg','Segment'],['np','Net'],['br','Broker']],ovPie)+'</div></div><div id="ovPie"></div></div></div>';
-  el.insertAdjacentHTML('beforeend',OVX);ovArrange(el);
-  lineChart($('ovCurve'),[{name:'Cumulative net',color:s.net>=0?'var(--gain)':'var(--loss)',points:s.curve}],{area:true,zero:true,h:125,hero:1});
+  el.insertAdjacentHTML('beforeend',OVX+ovDmHtml());ovArrange(el);ovDmFill(el,rows);
+  var hco=window.HCO&&comps.indexOf(window.HCO)>=0?window.HCO:'all',hs=hco==='all'?s:stats(rows.filter(function(o){return o.company===hco;}),GSEG);
+  var hrv=heroRngV(),hcv=hs.curve;if(hrv&&hcv.length){var hcd=new Date(String(hcv[hcv.length-1].x).slice(0,10)+'T00:00:00Z');hcd.setUTCDate(hcd.getUTCDate()-hrv);var hct=hcd.toISOString().slice(0,10),hcf=hcv.filter(function(p){return String(p.x)>=hct;});if(hcf.length>=2)hcv=hcf;}
+  window._heroDraw=function(){var ce=$('ovCurve');if(ce)lineChart(ce,[{name:hco==='all'?'Cumulative net':'Cumulative net · '+hco.replace(' Pvt Ltd',''),color:'var(--gain)',points:hcv}],{area:true,zero:true,h:125,hero:1,fund:hs.fund,full:hs.curve,xmode:(hrv===30||hcv.length<2||(new Date(String(hcv[hcv.length-1].x).slice(0,10))-new Date(String(hcv[0].x).slice(0,10)))/864e5<=62)?'day':'month'});};
+  if(window.HFULL&&typeof cxTop==='function')cxTop();
+  window._heroDraw();
+  el.querySelectorAll('[data-hco]').forEach(function(b){b.onclick=function(){window.HCO=this.getAttribute('data-hco');render();};});
+  el.querySelectorAll('[data-hrg]').forEach(function(b){b.onclick=function(){window.HRNG=+this.getAttribute('data-hrg');try{localStorage.setItem('MX_HERO_RNG',String(window.HRNG));}catch(e){}render();};});
   heroTools();
   /* market cards */
   $('ovMkt').innerHTML='<div class="card-h"><h2>Market today</h2><p>'+(last?dmy(last):'')+'</p></div><table class="tbl calc mkt-t"><thead><tr><th></th><th class="n">Close / Net</th><th class="n">Change</th><th class="n">Points / Up-Down</th></tr></thead><tbody>'+['Nifty 50','Nifty Bank'].map(function(n){var nm=n==='Nifty Bank'?'Bank Nifty':'Nifty 50',l=MARKET.filter(function(m){return m.index===n&&(!to||m.iso<=to);}).sort(function(a,b){return a.iso<b.iso?-1:1;});var z=l[l.length-1];if(!z)return '<tr><td>'+nm+'</td><td class="n muted" colspan="3">No data</td></tr>';
@@ -3518,8 +3718,20 @@ R.overview=function(el,rows){
   var tb3=function(top,bot,fmt,lt,lb){return '<div class="tb3"><div><p class="hd gain">● '+(lt||'Top 3')+'</p>'+mini(top,fmt)+'</div><div><p class="hd loss">● '+(lb||'Bottom 3')+'</p>'+mini(bot,fmt)+'</div></div>';};
   /* capital utilization */
   var cu=comps.map(function(c){var l=rows.filter(function(o){return o.company===c;}),st=stats(l,GSEG),tf=fi.byCompany[c]||0;return {name:c,tf:tf,nf:tf+st.net,af:st.fund,mu:st.util,up:st.fund&&st.util?st.util/st.fund*100:null};});
-  var cuT={name:'Total',tf:fi.total,nf:fi.total+s.net,af:s.fund,mu:s.util,up:s.fund&&s.util?s.util/s.fund*100:null};
-  table($('ovCUt'),{id:'ov-cu',title:'Capital utilization',search:false,columns:[{key:'name',label:'Company'},{key:'tf',label:'Total fund',type:'money',plain:1},{key:'nf',label:'Net fund',type:'money',plain:1},{key:'af',label:'Avg fund',type:'money',plain:1},{key:'mu',label:'Avg margin used',type:'money',plain:1,render:function(v){return v?short(v):'<span class="muted">no data</span>';}},{key:'up',label:'Used %',type:'pct',plain:1,render:function(v){return v==null?'<span class="muted">–</span>':'<span class="bar-cell"><i style="width:'+Math.min(60,v*0.6)+'px;background:'+(v>=70?'var(--loss)':v>=40?'var(--warn)':'var(--gain)')+'"></i>'+pct(v,1)+'</span>';}}],rows:cu,total:cuT});
+  /* Nov-2026: Total = sum of company rows (each company averaged on its own days); Used % only on companies that have margin data */
+  var cuM=cu.filter(function(r){return r.mu>0;}),cuMu=sum(cuM,function(r){return r.mu;}),cuMf=sum(cuM,function(r){return r.af;});
+  var cuT={name:'Total',tf:fi.total,nf:fi.total+s.net,af:sum(cu,function(r){return r.af;}),mu:cuMu,up:cuMf&&cuMu?cuMu/cuMf*100:null};
+  var cuNo=cu.filter(function(r){return !(r.mu>0);}).map(function(r){return r.name.replace(' Pvt Ltd','');});
+  if($('ovCUn'))$('ovCUn').textContent=cuNo.length&&cuM.length?'. Total Used % only for companies with margin data ('+cuNo.join(', ')+' margin not in CSV).':'';
+  (function(){var C=cu.concat([cuT]),full=function(v){return '₹'+Math.round(num(v)).toLocaleString('en-IN');},nm=function(r){return esc(String(r.name).replace(/\s*(Pvt\.?|Private)\s*(Ltd\.?|Limited)\.?\s*$/i,''));},
+    col=function(v){return v>=70?'var(--loss)':v>=40?'var(--warn)':'var(--gain)';},
+    M=[['tf','Total fund'],['nf','Net fund'],['af','Avg fund'],['mu','Avg margin used']],last=C.length-1;
+    var h='<table class="cut"><thead><tr><th>Metric</th>'+C.map(function(r,i){return '<th'+(i===last?' class="tot"':'')+'>'+nm(r)+'</th>';}).join('')+'</tr></thead><tbody>'+
+      M.map(function(m){return '<tr><td>'+m[1]+'</td>'+C.map(function(r,i){var v=r[m[0]],tc=i===last?' class="tot"':'';if(m[0]==='mu'&&!(v>0))return '<td'+tc+'><span class="muted">no data</span></td>';return '<td'+tc+' data-tip="'+m[1]+' – '+nm(r)+': '+full(v)+'">'+short(v)+'</td>';}).join('')+'</tr>';}).join('')+
+      '<tr class="up"><td>Used %</td>'+C.map(function(r,i){var tc=i===last?' class="tot"':'';return r.up==null?'<td'+tc+'><span class="muted">–</span></td>':'<td'+tc+' style="color:'+col(r.up)+'">'+pct(r.up,1)+'</td>';}).join('')+'</tr></tbody></table>';
+    h+='<div class="cub"><h4>Used % of average fund</h4>'+C.map(function(r){var v=r.up;if(v==null)return '<div class="cbr"><span>'+nm(r)+'</span><span class="cbt"></span><span class="cbv muted" style="font-weight:400">no margin data</span></div>';
+      return '<div class="cbr" data-tip="'+nm(r)+': avg margin used '+full(r.mu)+' ÷ avg fund '+full(r.af)+' = '+pct(v,2)+'"><span>'+nm(r)+'</span><span class="cbt"><i style="width:'+Math.min(100,v)+'%;background:'+col(v)+'"></i></span><span class="cbv" style="color:'+col(v)+'">'+pct(v,1)+(v>100?'<span class="warn-b">⚠ Margin above fund</span>':'')+'</span></div>';}).join('')+'</div>';
+    $('ovCUt').innerHTML=h;})();
   (function(h){var G=cu.concat([cuT]),C=['var(--accent)','var(--cash)','var(--gain)','var(--warn)'],N=['Total fund','Net fund','Avg fund','Avg margin used'],W=chartWidth(h),L=54,B=40,gw0=(W-L-8)/G.length,bw=Math.min(56,gw0*0.2),rot=bw<50,T=rot?66:24,H=rot?250:210;
     var mx=Math.max.apply(null,G.map(function(g){return Math.max(g.tf,g.nf,g.af,g.mu||0);}).concat([1])),ticks=niceTicks(0,mx,4),hi=ticks[ticks.length-1],Y=function(v){return T+(H-T-B)*(1-v/hi);},gw=gw0,g='',cr=function(v){return (v/1e7).toFixed(v>=1e9?1:2)+' Cr';};
     ticks.forEach(function(t){g+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" style="stroke:var(--line)" '+(t?'stroke-dasharray="2 4"':'')+'/><text x="'+(L-6)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+axisShort(t)+'</text>';});
@@ -3562,7 +3774,7 @@ R.overview=function(el,rows){
     $('ovRoi').innerHTML=tb3(r.slice(0,3),r.slice(-3).reverse(),function(x){return pct(x.roi)+'<small>Net '+short(x.net)+'</small>';});})();
   /* net P&L with profit / loss day counts */
   (function(){var r=TR.filter(function(x){return x.pos+x.neg>0;}).sort(function(a,b){return b.net-a.net;}),top=r.slice(0,3),bot=r.slice(-3).reverse();
-    var line=function(x){var t=x.pos+x.neg;return '<tr><td>'+who(x.name)+'</td><td class="n '+cls(x.net)+'"><b>'+short(x.net)+'</b></td><td class="n"><span class="cnt cg">'+x.pos+'</span></td><td class="n"><span class="cnt cr">'+x.neg+'</span></td><td class="n">'+t+'</td><td><span class="split"><i style="width:'+(x.pos/t*100)+'%;background:var(--gain)"></i><i style="width:'+(x.neg/t*100)+'%;background:var(--loss)"></i></span></td></tr>';};
+    var line=function(x){var t=x.pos+x.neg;return '<tr><td>'+who(x.name)+'</td><td class="n '+cls(x.net)+'"><b>'+short(x.net)+'</b></td><td class="n"><span class="cnt cg">'+x.pos+'</span></td><td class="n"><span class="cnt cr">'+x.neg+'</span></td><td class="n">'+t+'</td><td><span class="split" data-tip="'+x.pos+' profit days ('+pct(x.pos/t*100,1)+') / '+x.neg+' loss days ('+pct(x.neg/t*100,1)+')"><i style="width:'+(x.pos/t*100)+'%;background:var(--gain)">'+(x.pos/t>=0.12?Math.round(x.pos/t*100)+'%':'')+'</i><i style="width:'+(x.neg/t*100)+'%;background:var(--loss)">'+(x.neg/t>=0.12?Math.round(x.neg/t*100)+'%':'')+'</i></span></td></tr>';};
     $('ovPLD').innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Trader</th><th class="n">Net P&amp;L</th><th class="n">Profit days</th><th class="n">Loss days</th><th class="n">Total</th><th>Split</th></tr></thead><tbody><tr class="grp"><td colspan="6" class="gain">● Top 3</td></tr>'+top.map(line).join('')+'<tr class="grp"><td colspan="6" class="loss">● Bottom 3</td></tr>'+bot.map(line).join('')+'</tbody></table></div>';})();
   /* heatmap top / bottom 3 */
   (function(){bindSeg(el,'ovhmp',function(v){ovHm.p=v;render();});bindSeg(el,'ovhmm',function(v){ovHm.m=v;render();});
@@ -3969,7 +4181,7 @@ function fytsRender(box,rows){
 
 var PAGES=[
  {id:'overview',title:'Dashboard',sub:'Everything at a glance',icon:'<path d="M3 13h4v8H3zM10 9h4v12h-4zM17 4h4v17h-4z"/>'},
- {id:'charts',title:'Charts & Insights',sub:'All charts in one place',icon:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'},
+ {id:'charts',title:'Charts',sub:'All charts in one place',icon:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'},
  {id:'cal',title:'Calendar & Heatmaps',sub:'P&L calendar and heatmaps',icon:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/>'},
  {id:'traders',title:'Weekly & Monthly Performance',sub:'Rankings, weekly, heatmap, calendar, drawdown',icon:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>'},
  {id:'people',title:'All Traders Analysis',sub:'All traders, charges, date wise',icon:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/>'},
@@ -3998,7 +4210,7 @@ var SECS={overview:[['Net P&L and fund summary','Net P&L after charges'],['Segme
 function svgI(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
 var PCOL={reports:'#16A34A',traders:'#A06CE8',people:'#14B8A6',fy:'#4F8CF7',fund:'#E3A23B',charges:'#22B8CF',index:'#7C83FD',wa:'#25D366',daily:'#F0577A',rvc:'#F97316',admin:'#8B97A8'},ADMIN_ONLY={admin:1,daily:1,wa:1,rvc:1};
 function buildNav(){
-  var adm=isPrivileged(),box=$('mxMega');if(!box)return;var list=PAGES.filter(function(p){return p.id!=='overview'&&(!ADMIN_ONLY[p.id]||adm);});
+  var adm=isPrivileged(),box=$('mxMega');if(!box)return;var list=PAGES.filter(function(p){return p.id!=='overview'&&p.id!=='charts'&&(!ADMIN_ONLY[p.id]||adm);});
   box.innerHTML='<div class="mg-search"><input type="search" id="mgQ" placeholder="Search menu or report…" aria-label="Search menu or report"><button type="button" class="mg-x" aria-label="Close menu" onclick="MX.mega(false)">✕</button></div><div class="mg-grid" style="grid-template-columns:repeat('+list.length+',minmax(0,1fr))">'+list.map(function(p){return '<div class="mg-card'+(p.id===page?' cur':'')+'" style="--pc:'+(PCOL[p.id]||'var(--accent)')+'"><button type="button" class="mg-h" data-p="'+p.id+'"><span class="ib mgi">'+svgI(p.icon)+'</span><b>'+esc(p.title)+'</b></button><ul>'+(SECS[p.id]||[]).map(function(x,i){return '<li><button type="button" class="'+(curSec&&curSec.p===p.id&&curSec.i===i?'on':'')+'" data-p="'+p.id+'" data-s="'+i+'">'+esc(x[0])+'<i>›</i></button></li>';}).join('')+'</ul></div>';}).join('')+'</div>';
   box.onclick=function(e){var b=e.target.closest('button[data-p]');if(!b)return;MX.mega(false);var p=b.dataset.p,si=b.dataset.s;curSec={p:p,i:si==null?-1:+si};if(si==null){MX.go(p);return;}if(p==='wa'){waTab=SECS.wa[+si][1];MX.go('wa');return;}MX.goSec(p,SECS[p][+si][1]);};
   var q=$('mgQ');q.oninput=function(){var t=q.value.toLowerCase().trim();box.querySelectorAll('.mg-card').forEach(function(c){var head=c.querySelector('.mg-h').textContent.toLowerCase(),any=!t||head.indexOf(t)>=0;c.querySelectorAll('li').forEach(function(li){var m=!t||head.indexOf(t)>=0||li.textContent.toLowerCase().indexOf(t)>=0;li.style.display=m?'':'none';if(m)any=true;});c.style.opacity=any?'':'.3';});};
@@ -4511,6 +4723,383 @@ new MutationObserver(function(){if(!D.body.classList.contains('auth-locked')&&AL
 
 var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(!D.body.classList.contains('auth-locked'))render();},200);});
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h&&h!==page&&PAGES.some(function(p){return p.id===h;})){page=h;render();}});
+
+/* ===================== Dec-2026: Insights (7 buttons) + Charts tab + Monthly Pack + Watchlist ===================== */
+var INS={sum:false,back:false,open:{},cmpA:'',cmpB:'',rcT:'',bFy:'',bCo:'all',chTab:'all',edit:false};
+try{var _io=JSON.parse(localStorage.getItem('MX_INS')||'null');if(_io){INS.chTab=_io.chTab||'all';}}catch(e){}
+function insKeep(){try{localStorage.setItem('MX_INS',JSON.stringify({chTab:INS.chTab}));}catch(e){}}
+var WATCH={};try{WATCH=JSON.parse(localStorage.getItem('MX_WATCH')||'{}')||{};}catch(e){WATCH={};}
+function isW(n){return !!WATCH[n];}
+MX.star=function(n,ev){if(ev){ev.stopPropagation();ev.preventDefault();}if(WATCH[n])delete WATCH[n];else WATCH[n]=1;try{localStorage.setItem('MX_WATCH',JSON.stringify(WATCH));}catch(e){}render();};
+function starH(n){return '<span class="mxstar'+(isW(n)?' on':'')+'" title="'+(isW(n)?'Remove from watchlist':'Add to watchlist')+'" onclick="MX.star(\''+esc(String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'"))+'\',event)">'+(isW(n)?'★':'☆')+'</span>';}
+function wFirst(a,b){var x=isW(a.name)?1:0,y=isW(b.name)?1:0;return y-x;}
+
+var INSB=[['risk','⚠','Risk','Risk Monitor'],['score','🏆','Scorecard','Trader Scorecard'],['budget','🎯','Budget','Budget vs Actual'],['ratios','📐','Ratios','Key Ratios'],['cost','💰','Cost','Cost & Projection'],['trends','📈','Trends','Trader Trends'],['patterns','📅','Patterns','Trading Patterns'],['cmp','⇄','Compare','Compare periods']];
+var INSX=INSB.concat([['rc','🔍','Report card','Trader Report Card']]);
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function mean(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:0;}
+function sdev(a){if(a.length<2)return 0;var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m);},0)/(a.length-1));}
+function fmtR(v,d){return (v===Infinity)?'∞':(isFinite(v)?num(v).toFixed(d==null?2:d):'–');}
+function pcS(v,d){return isFinite(v)?pct(v,d==null?1:d):'–';}
+function insRows(){return segRows(FILTERED).filter(function(o){return okTrader(o.trader);});}
+
+/* ---- per-trader metrics (shared) ---- */
+var TMC={k:null,v:null};
+function trMetrics(rows){
+  var key=rows.length+'|'+maxIso(rows)+'|'+GSEG+'|'+filterLabel()+'|'+ALL.length+'|'+DEFAULT_LIMIT+'|'+Object.keys(SETTINGS).length;if(TMC.k===key)return TMC.v;
+  var S=GSEG,out=[];
+  groupBy(rows,function(o){return o.trader;}).forEach(function(list,name){
+    var s=stats(list,S),ds=Object.keys(s.dn).sort(),f=s.fund;
+    var cum=0,peak=0,run=[];ds.forEach(function(d){cum+=s.dn[d];if(cum>peak)peak=cum;run.push({d:d,c:cum});});
+    var curDD=cum-peak,k=0;for(var i=ds.length-1;i>=0;i--){if(s.dn[ds[i]]<-0.004)k++;else if(s.dn[ds[i]]>0.004)break;}
+    var mon=groupBy(list,function(o){return o.mkey;}),mp=0,mn=0;mon.forEach(function(l){var v=netOf(l,S);if(Math.abs(v)<1)return;mn++;if(v>0)mp++;});
+    var cons=mn?mp/mn*100:0,ddPct=f?Math.abs(s.maxDD)/f*100:0,curDDPct=f?Math.abs(curDD)/f*100:0;
+    var rets=f?ds.map(function(d){return s.dn[d]/f*100;}):[],vol=sdev(rets);
+    /* loss-limit breaches: period loss crosses limit % of fund (Admin setting, default) */
+    var lim=limitOf(name),limRs=f*lim/100,br=[],inB=false;
+    if(limRs>0)run.forEach(function(p){if(p.c<=-limRs&&!inB){inB=true;br.push({date:p.d,trader:name,limit:lim,limRs:limRs,loss:-p.c,over:(-p.c-limRs)/limRs*100});}else if(p.c>-limRs*0.8)inB=false;});
+    var big=f?ds.filter(function(d){return s.dn[d]>=f*0.01;}).length:0,bigL=f?ds.filter(function(d){return s.dn[d]<=-f*0.01;}).length:0,worst=ds.length?Math.min.apply(null,ds.map(function(d){return s.dn[d];})):0;
+    var roiP=clamp((s.roi+5)/20,0,1)*30,winP=clamp((s.win-35)/30,0,1)*20,pfv=s.pf===Infinity?3:s.pf,pfP=clamp((pfv-0.5)/1.5,0,1)*20,ddP=clamp(1-ddPct/15,0,1)*15,cP=cons/100*15;
+    var score=f?Math.round(roiP+winP+pfP+ddP+cP):0,grade=!f?'–':score>=75?'A':score>=60?'B':score>=45?'C':'D';
+    var segN={};SEGS.forEach(function(G){segN[G]=sum(list,function(o){return o.seg[G].net;});});
+    out.push({name:name,company:uniq(list.map(function(o){return o.company;})).join(', '),list:list,s:s,fund:f,net:s.net,roi:s.roi,win:s.win,pf:s.pf,ddPct:ddPct,curDD:curDD,curDDPct:curDDPct,streak:k,cons:cons,vol:vol,
+      breaches:br,limit:lim,big:big,bigL:bigL,worst:worst,score:score,grade:grade,segN:segN,dn:s.dn,days:ds});
+  });
+  out.forEach(function(t){var red=t.fund&&(t.curDDPct>10||t.breaches.length>=3||(t.limit&&t.net<0&&-t.net>=t.fund*t.limit/100)),amb=t.fund&&(t.curDDPct>=6||t.breaches.length>=1||t.streak>=3);
+    t.status=red?'Red':amb?'Amber':'Green';t.volL=t.vol>=1?'High':t.vol>=0.5?'Medium':'Low';});
+  TMC={k:key,v:out};return out;
+}
+function riskRed(rows){return trMetrics(rows).filter(function(t){return t.fund&&t.status==='Red'&&t.days.length;}).length;}
+
+/* ---- tiny HTML tables (sortable, star, fit) ---- */
+function itab(id,cols,rows,o){o=o||{};var fit=INS['fit_'+id];
+  var C=fit?cols.filter(function(c,i){return i===0||!c.opt;}):cols;
+  var cell=function(c,r){var v=r[c.k],h;if(c.f)h=c.f(v,r);else if(c.t==='money')h='<span class="'+cls(v)+'">'+money(v)+'</span>';else if(c.t==='pct')h='<span class="'+(c.plain?'':cls(v))+'">'+pcS(v,c.d)+'</span>';else if(c.t==='r')h=fmtR(v,c.d);else h=esc(v==null?'':v);
+    var sv=(typeof v==='number')?(isFinite(v)?v:1e18):String(v==null?'':v);return '<td class="'+(c.t&&c.t!=='s'?'n':'')+'" data-v="'+esc(sv)+'">'+h+'</td>';};
+  var body=rows.map(function(r){return '<tr'+(r._cls?' class="'+r._cls+'"':'')+'>'+C.map(function(c){return cell(c,r);}).join('')+'</tr>';}).join('')||'<tr><td colspan="'+C.length+'" class="empty">No data for this selection</td></tr>';
+  var foot=o.total?'<tfoot><tr>'+C.map(function(c){return cell(c,o.total);}).join('')+'</tr></tfoot>':'';
+  return '<div class="itab-tools">'+(o.note?'<span class="muted">'+o.note+'</span>':'')+'<span class="sp"></span><button type="button" class="btn sm" data-fit="'+id+'" title="Hide less important columns">⛶ Fit to screen: '+(fit?'On':'Off')+'</button></div><div class="itab-w"><table class="tbl itab" id="it_'+id+'"><thead><tr>'+C.map(function(c,i){return '<th class="'+(c.t&&c.t!=='s'?'n':'')+'" data-i="'+i+'">'+esc(c.l)+'</th>';}).join('')+'</tr></thead><tbody>'+body+'</tbody>'+foot+'</table></div>';}
+function itabBind(root){
+  root.querySelectorAll('[data-fit]').forEach(function(b){b.onclick=function(){var k='fit_'+b.dataset.fit;INS[k]=!INS[k];insDraw();};});
+  root.querySelectorAll('table.itab thead th').forEach(function(th){th.onclick=function(){var t=th.closest('table'),tb=t.tBodies[0],i=+th.dataset.i,dir=th.dataset.dir==='1'?-1:1;t.querySelectorAll('th').forEach(function(x){x.dataset.dir='';var a=x.querySelector('.arr');if(a)a.remove();});th.dataset.dir=dir>0?'1':'-1';th.insertAdjacentHTML('beforeend','<span class="arr">'+(dir>0?'▲':'▼')+'</span>');
+    var rs=Array.from(tb.rows).filter(function(r){return r.cells.length>i;});rs.sort(function(a,b){var x=a.cells[i].dataset.v,y=b.cells[i].dataset.v,nx=parseFloat(x),ny=parseFloat(y);var sx=a.querySelector('.mxstar.on')?1:0,sy=b.querySelector('.mxstar.on')?1:0;if(sx!==sy)return sy-sx;if(!isNaN(nx)&&!isNaN(ny)&&x!==''&&y!=='')return (nx-ny)*dir;return String(x).localeCompare(String(y))*dir;});rs.forEach(function(r){tb.appendChild(r);});};});
+}
+function tName(v){return '<span class="who">'+starH(v)+avatar(v,0,'Trader')+'<span>'+esc(v)+'</span></span>';}
+function gradeH(g){return '<span class="grade g'+g+'">'+g+'</span>';}
+function stH(s){return s==='Red'?'<span class="st r">🔴 Red</span>':s==='Amber'?'<span class="st a">🟠 Amber</span>':'<span class="st g">🟢 Green</span>';}
+function sect(title,sub,inner,full){return '<div class="card ins-c'+(full?' full':'')+'"><div class="card-h"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+inner+'</div>';}
+
+/* ---- expiry days (NIFTY weekly: Thursday, Tuesday from 01-Sep-2025; holiday → previous trading day) ---- */
+function expirySet(dates){var wk={},out={};dates.forEach(function(d){var w=weekStart(new Date(d+'T00:00:00'));(wk[w]=wk[w]||[]).push(d);});
+  Object.keys(wk).forEach(function(w){var e=isoAdd(w,w>='2025-09-01'?1:3),l=wk[w].filter(function(d){return d<=e;}).sort();if(l.length)out[l[l.length-1]]=1;});return out;}
+
+/* ---- section builders: each returns {html, sheets} ---- */
+var SECB={};
+SECB.risk=function(rows){var T=trMetrics(rows).filter(function(t){return t.fund&&t.days.length;}),ord={Red:0,Amber:1,Green:2};
+  T.sort(function(a,b){return wFirst(a,b)||ord[a.status]-ord[b.status]||b.curDDPct-a.curDDPct;});
+  var cols=[{k:'name',l:'Trader',f:tName},{k:'company',l:'Company',opt:1},{k:'curDDPct',l:'Drawdown from peak',t:'pct',f:function(v){return '<span class="'+(v>0.004?'loss':'')+'">'+(v>0.004?'-':'')+pct(v,1)+'</span>';}},{k:'ddPct',l:'Max drawdown',t:'pct',opt:1,f:function(v){return '<span class="'+(v>0.004?'loss':'')+'">'+(v>0.004?'-':'')+pct(v,1)+'</span>';}},{k:'streak',l:'Losing streak (days)',t:'r',d:0},{k:'nb',l:'Loss-limit breaches',t:'r',d:0},{k:'vol',l:'Volatility (daily %)',t:'r',opt:1},{k:'volL',l:'Volatility'},{k:'status',l:'Status',f:stH}];
+  var R=T.map(function(t){return {name:t.name,company:t.company,curDDPct:t.curDDPct,ddPct:t.ddPct,streak:t.streak,nb:t.breaches.length,vol:t.vol,volL:t.volL,status:t.status};});
+  var B=[];T.forEach(function(t){B=B.concat(t.breaches);});B.sort(function(a,b){return a.date<b.date?1:-1;});
+  var bc=[{k:'date',l:'Date',f:function(v){return dmy(v);}},{k:'trader',l:'Trader',f:tName},{k:'limit',l:'Limit %',t:'pct',plain:1},{k:'limRs',l:'Limit (Rs)',t:'money'},{k:'loss',l:'Loss in period',t:'money',f:function(v){return '<span class="loss">'+money(v)+'</span>';}},{k:'over',l:'Exceeded by',t:'pct',f:function(v){return '<span class="loss">'+pct(v,0)+(v>=25?' 🔴':' 🟠')+'</span>';}}];
+  /* correlation: top 8 traders by activity (watchlist first), 20+ common days */
+  var C=T.slice().sort(function(a,b){return wFirst(a,b)||(sum(Object.keys(b.dn),function(d){return Math.abs(b.dn[d]);})-sum(Object.keys(a.dn),function(d){return Math.abs(a.dn[d]);}));}).slice(0,8);
+  var corr=function(a,b){var ds=a.days.filter(function(d){return b.dn[d]!=null;});if(ds.length<20)return null;var x=ds.map(function(d){return a.dn[d];}),y=ds.map(function(d){return b.dn[d];}),mx=mean(x),my=mean(y),sxy=0,sx=0,sy=0;for(var i=0;i<ds.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)*(x[i]-mx);sy+=(y[i]-my)*(y[i]-my);}return sx&&sy?sxy/Math.sqrt(sx*sy):null;};
+  var M=C.map(function(a){return C.map(function(b){return a===b?1:corr(a,b);});}),hi=[];
+  C.forEach(function(a,i){C.forEach(function(b,j){if(j>i&&M[i][j]!=null&&M[i][j]>=0.7)hi.push(a.name+' ↔ '+b.name+' ('+M[i][j].toFixed(2)+')');});});
+  var ch='<div class="itab-w"><table class="tbl corr"><thead><tr><th></th>'+C.map(function(c){return '<th class="n">'+esc(c.name)+'</th>';}).join('')+'</tr></thead><tbody>'+C.map(function(a,i){return '<tr><td>'+esc(a.name)+'</td>'+M[i].map(function(v,j){var bg=i===j?'var(--panel-2)':v==null?'':v>=0.7?'rgba(239,68,68,.28)':v>=0.4?'rgba(245,158,11,.22)':v<=-0.3?'rgba(34,197,94,.22)':'';return '<td class="n" style="background:'+bg+'">'+(v==null?'–':v.toFixed(2))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'+
+    '<p class="muted ins-note">Above 0.70 (red) = both traders make profit and loss on the same days, so a loss can hit together. '+(hi.length?'<b>High pairs:</b> '+esc(hi.join(' · ')):'No pair above 0.70.')+' – = fewer than 20 common days.</p>';
+  var rc=R.filter(function(r){return r.status==='Red';}).length,ac=R.filter(function(r){return r.status==='Amber';}).length;
+  var html=sect('Risk status','🔴 Red: drawdown from peak above 10%, or 3+ loss-limit breaches, or loss limit crossed · 🟠 Amber: drawdown 6–10%, a breach, or 3+ losing days in a row · 🟢 Green: within limits. <b>'+rc+' Red · '+ac+' Amber · '+(R.length-rc-ac)+' Green</b>',itab('risk',cols,R),1)+
+    sect('Loss limit breach log','Date the trader’s loss in the selected period first crossed the loss limit (Admin setting, default '+DEFAULT_LIMIT+'% of fund).',itab('brk',bc,B.slice(0,200)))+
+    sect('Trader correlation','Daily net P&L of the 8 most active traders (watchlist first).',ch);
+  return {html:html,sheets:[{name:'Risk status',cols:cols,rows:R},{name:'Loss limit breaches',cols:bc,rows:B}]};};
+
+SECB.score=function(rows){var T=trMetrics(rows).filter(function(t){return t.days.length;});T.sort(function(a,b){return wFirst(a,b)||b.score-a.score;});
+  var cols=[{k:'name',l:'Trader',f:tName},{k:'company',l:'Company',opt:1},{k:'fund',l:'Avg fund',t:'money',opt:1},{k:'net',l:'Net P&L',t:'money'},{k:'roi',l:'ROI %',t:'pct'},{k:'win',l:'Win %',t:'pct',plain:1},{k:'pf',l:'Profit factor',t:'r'},{k:'ddPct',l:'Max DD %',t:'pct',f:function(v){return '<span class="'+(v>0.004?'loss':'')+'">'+(v>0.004?'-':'')+pct(v,1)+'</span>';}},{k:'cons',l:'Consistency (profit months %)',t:'pct',plain:1,d:0},{k:'score',l:'Score',t:'r',d:0},{k:'grade',l:'Grade',f:gradeH}];
+  var R=T.map(function(t){return {name:t.name,company:t.company,fund:t.fund,net:t.net,roi:t.roi,win:t.win,pf:t.pf,ddPct:t.ddPct,cons:t.cons,score:t.score,grade:t.grade};});
+  var names=T.map(function(t){return t.name;}).sort();var byNet=T.slice().sort(function(a,b){return b.net-a.net;});
+  if(names.indexOf(INS.cmpA)<0)INS.cmpA=(byNet[0]||{}).name||'';if(names.indexOf(INS.cmpB)<0||INS.cmpB===INS.cmpA)INS.cmpB=(byNet[1]||{}).name||'';
+  var A=T.find(function(t){return t.name===INS.cmpA;}),Bt=T.find(function(t){return t.name===INS.cmpB;});
+  var sel=function(id,cur){return '<select class="ins-sel" data-cmp="'+id+'">'+names.map(function(n){return '<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select>';};
+  var cm='';if(A&&Bt){var chg=function(t){var g=sum(t.list,function(o){return V(o,GSEG,'gross');}),c=sum(t.list,function(o){return V(o,GSEG,'chg');});return g>0?c/g*100:NaN;};
+    var M=[['Net P&L',A.net,Bt.net,1,money],['ROI %',A.roi,Bt.roi,1,function(v){return pct(v);}],['Win %',A.win,Bt.win,1,function(v){return pct(v,1);}],['Profit factor',A.pf,Bt.pf,1,function(v){return fmtR(v);}],['Max drawdown %',-A.ddPct,-Bt.ddPct,1,function(v){return pct(v,1);}],['Charges % of gross P&L',chg(A),chg(Bt),-1,function(v){return pcS(v);}],['Consistency %',A.cons,Bt.cons,1,function(v){return pct(v,0);}],['Score',A.score,Bt.score,1,function(v){return v;}],['Trading days',A.days.length,Bt.days.length,0,function(v){return v;}]];
+    cm='<div class="itab-w"><table class="tbl" style="max-width:760px"><thead><tr><th>Metric</th><th class="n">'+esc(A.name)+'</th><th class="n">'+esc(Bt.name)+'</th></tr></thead><tbody>'+M.map(function(m){var a=m[1],b=m[2],wa=m[3]&&isFinite(a)&&isFinite(b)&&(m[3]>0?a>b:a<b),wb=m[3]&&isFinite(a)&&isFinite(b)&&(m[3]>0?b>a:b<a);return '<tr><td>'+m[0]+'</td><td class="n">'+m[4](a)+(wa?' 🟢':'')+'</td><td class="n">'+m[4](b)+(wb?' 🟢':'')+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  var html=sect('Trader scorecard','Score out of 100: ROI 30 · Win % 20 · Profit factor 20 · Max drawdown 15 · Consistency 15. Grade A ≥ 75 · B 60–74 · C 45–59 · D below 45.',itab('score',cols,R),1)+
+    sect('Trader vs Trader',sel('A',INS.cmpA)+' vs '+sel('B',INS.cmpB)+' · 🟢 = ahead',cm,1);
+  return {html:html,sheets:[{name:'Scorecard',cols:cols,rows:R}]};};
+
+function budgetData(){return cfgGet('BUDGET',{})||{};}
+SECB.budget=function(rows){var fys=uniq(rows.map(function(o){return o.fy;})).sort();if(fys.indexOf(INS.bFy)<0)INS.bFy=fys[fys.length-1]||'';var cos=uniq(rows.map(function(o){return o.company;})).sort();
+  var fy=INS.bFy,y0=+String(fy).slice(0,4),months=[];for(var i=0;i<12;i++){var m=(3+i)%12,y=y0+(i>=9?1:0);months.push(y+'-'+pad(m+1));}
+  var BD=budgetData()[fy]||{},bOf=function(co,mk){if(co==='all')return cos.reduce(function(s,c){return s+num((BD[c]||{})[mk]);},0);return num((BD[co]||{})[mk]);};
+  var fr=rows.filter(function(o){return o.fy===fy&&(INS.bCo==='all'||o.company===INS.bCo);}),act={};fr.forEach(function(o){act[o.mkey]=(act[o.mkey]||0)+V(o,GSEG,'net');});
+  var hasB=months.some(function(mk){return bOf(INS.bCo,mk);}),last=maxIso(fr).slice(0,7),cb=0,ca=0;
+  var R=months.filter(function(mk){return bOf(INS.bCo,mk)||act[mk]!=null;}).map(function(mk){var b=bOf(INS.bCo,mk),a=act[mk]||0;cb+=(mk<=last?b:0);ca+=a;return {name:monthLabelFromKey(mk),mk:mk,b:b,a:a,d:a-b,p:b?a/b*100:NaN};});
+  var tot={name:'YTD (up to '+(last?monthLabelFromKey(last):'–')+')',b:cb,a:ca,d:ca-cb,p:cb?ca/cb*100:NaN};
+  var ac=function(v){return isFinite(v)?'<span>'+pct(v,0)+(v>=100?' 🟢':v>=90?' 🟠':' 🔴')+'</span>':'–';};
+  var cols=[{k:'name',l:'Month'},{k:'b',l:'Budget net P&L',t:'money'},{k:'a',l:'Actual net P&L',t:'money'},{k:'d',l:'Difference',t:'money'},{k:'p',l:'Achieved',t:'pct',f:ac}];
+  var tools='<select class="ins-sel" data-bfy>'+fys.map(function(f){return '<option'+(f===fy?' selected':'')+'>'+esc(f)+'</option>';}).join('')+'</select> <select class="ins-sel" data-bco><option value="all">All companies</option>'+cos.map(function(c){return '<option'+(c===INS.bCo?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>'+(isPrivileged()?' <button type="button" class="btn sm" data-bedit>✎ '+(INS.edit?'Close budget entry':'Enter / edit budget')+'</button>':'');
+  var ed='';if(INS.edit&&isPrivileged()){ed='<div class="bud-ed"><p class="muted">Monthly budget net P&L (Rs) for FY '+esc(fy)+'. You can also paste 12 numbers (Apr → Mar) copied from Excel into the first box of a row. Saves to Office LAN and Online.</p><div class="itab-w"><table class="tbl"><thead><tr><th>Company</th>'+months.map(function(mk){return '<th class="n">'+monthLabelFromKey(mk)+'</th>';}).join('')+'<th class="n">FY total</th></tr></thead><tbody>'+cos.map(function(c){var t=0;return '<tr data-co="'+esc(c)+'"><td>'+esc(c)+'</td>'+months.map(function(mk){var v=num((BD[c]||{})[mk]);t+=v;return '<td><input class="bud-in" data-mk="'+mk+'" value="'+(v||'')+'" inputmode="decimal"></td>';}).join('')+'<td class="n bud-t">'+money(t)+'</td></tr>';}).join('')+'</tbody></table></div><div class="bud-act"><button type="button" class="btn sm" data-bclr>✕ Clear all</button><button type="button" class="btn sm primary" data-bsave>💾 Save budget</button></div></div>';}
+  /* Report card */
+  var T=trMetrics(rows).filter(function(t){return t.days.length;}),names=T.map(function(t){return t.name;}).sort();if(names.indexOf(INS.rcT)<0)INS.rcT=(T.slice().sort(function(a,b){return wFirst(a,b)||b.net-a.net;})[0]||{}).name||'';
+  var rc=reportCard(T.find(function(t){return t.name===INS.rcT;}));
+  var html=sect('Budget vs Actual',tools,ed+(hasB?itab('bud',cols,R,{total:tot}):'<div class="empty">No budget entered for FY '+esc(fy)+' yet.'+(isPrivileged()?' Use “Enter / edit budget” above.':' Ask Admin to enter it.')+'</div>'+(R.length?itab('bud',cols,R,{total:tot}):'')),1)+
+    sect('Trader report card','<select class="ins-sel" data-rct>'+names.map(function(n){return '<option'+(n===INS.rcT?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select> <button type="button" class="btn sm" data-rcpdf>⬇ PDF</button>','<div id="insRC">'+rc+'</div>',1);
+  return {html:html,sheets:[{name:'Budget vs Actual '+fy,cols:cols,rows:R,total:tot}]};};
+function reportCard(t){if(!t)return '<div class="empty">No trader in this selection</div>';
+  var mon=groupBy(t.list,function(o){return o.mkey;}),ms=Array.from(mon.keys()).sort(),mv=ms.map(function(k){return {k:k,v:netOf(mon.get(k))};}),best=mv.slice().sort(function(a,b){return b.v-a.v;})[0],worst=mv.slice().sort(function(a,b){return a.v-b.v;})[0];
+  var wd=[0,0,0,0,0];t.days.forEach(function(d){var w=new Date(d+'T00:00:00').getDay();if(w>=1&&w<=5)wd[w-1]+=t.dn[d];});var bw=wd.indexOf(Math.max.apply(null,wd));
+  var k=function(l,v,c){return '<div class="kpi"><div class="l">'+l+'</div><div class="v num '+(c||'')+'">'+v+'</div></div>';};
+  return '<div class="rc"><div class="rc-h">'+avatar(t.name,40,'Trader')+'<div><b>'+esc(t.name)+'</b><span class="muted"> · '+esc(t.company)+' · '+t.days.length+' trading days</span></div><span class="sp"></span>'+gradeH(t.grade)+'</div>'+
+    '<div class="rc-k">'+k('Avg fund',short(t.fund))+k('Net P&L',short(t.net),cls(t.net))+k('ROI',pct(t.roi),cls(t.roi))+k('Win %',pct(t.win,1))+k('Profit factor',fmtR(t.pf))+k('Max drawdown','-'+pct(t.ddPct,1),'loss')+k('Loss-limit breaches',t.breaches.length)+k('Risk status',t.status)+'</div>'+
+    '<p class="rc-l">Best month: <b>'+(best?monthLabelFromKey(best.k)+' ('+short(best.v)+')':'–')+'</b> · Worst month: <b>'+(worst?monthLabelFromKey(worst.k)+' ('+short(worst.v)+')':'–')+'</b> · Best weekday: <b>'+(t.days.length?['Monday','Tuesday','Wednesday','Thursday','Friday'][bw]:'–')+'</b> · Score: <b>'+t.score+'/100</b></p>'+
+    '<div class="rc-m">'+mv.map(function(m){return '<span class="'+cls(m.v)+'">'+monthLabelFromKey(m.k)+' <b>'+short(m.v)+'</b></span>';}).join('')+'</div></div>';}
+
+function firmRatios(rows){var s=stats(rows,GSEG),ds=Object.keys(s.dn).sort(),f=s.fund,rets=f?ds.map(function(d){return s.dn[d]/f;}):[],sd=sdev(rets);
+  var cw=0,cl=0,ml=0,mlE='',mlS='',cs='';ds.forEach(function(d){if(s.dn[d]<-0.004){if(!cl)cs=d;cl++;if(cl>ml){ml=cl;mlS=cs;mlE=d;}}else if(s.dn[d]>0.004)cl=0;});
+  var gross=s.net+s.chg,ann=s.days?s.roi*252/s.days:0,dd=f?Math.abs(s.maxDD)/f*100:0;
+  return {pf:s.pf,chgG:gross>0?s.chg/gross*100:NaN,aw:s.avgWin,al:s.avgLoss,ratio:s.avgLoss?s.avgWin/Math.abs(s.avgLoss):NaN,ml:ml,mlS:mlS,mlE:mlE,exp:(s.pos+s.neg)?(s.avgWin*s.pos+s.avgLoss*s.neg)/(s.pos+s.neg):0,
+    sharpe:sd?mean(rets)/sd*Math.sqrt(252):NaN,calmar:dd?ann/dd:NaN,ann:ann,dd:dd,days:s.days};}
+
+function extraRatios(rows){var st=stats(rows,GSEG),ds=Object.keys(st.dn).sort(),f=st.fund,cum=0,pk=0,uw=0;ds.forEach(function(d){cum+=st.dn[d];if(cum>pk)pk=cum;if(pk-cum>Math.max(1,f*0.0001))uw++;});
+  var fi=fundInfo(rows,GSEG),bt=Object.keys(fi.byTrader).map(function(k){return [k,fi.byTrader[k]];}).sort(function(a,b){return b[1]-a[1];}),top=bt.slice(0,3),conc=fi.total?sum(top,function(x){return x[1];})/fi.total*100:NaN;
+  var nm={};MARKET.forEach(function(m){if(m.index==='Nifty 50'&&m.chg!=null)nm[m.iso]=num(m.chg);});var xs=[],ys=[];if(f)ds.forEach(function(d){if(nm[d]!=null){xs.push(nm[d]);ys.push(st.dn[d]/f*100);}});
+  var beta=NaN,corr=NaN;if(xs.length>=20){var mx=mean(xs),my=mean(ys),cv=0,vx=0,vy=0;for(var i=0;i<xs.length;i++){cv+=(xs[i]-mx)*(ys[i]-my);vx+=(xs[i]-mx)*(xs[i]-mx);vy+=(ys[i]-my)*(ys[i]-my);}if(vx)beta=cv/vx;if(vx&&vy)corr=cv/Math.sqrt(vx*vy);}
+  return {rom:st.util?st.net/st.util*100:NaN,util:st.util,uw:ds.length?uw/ds.length*100:NaN,uwd:uw,days:ds.length,conc:conc,top:top,beta:beta,corr:corr,bn:xs.length};}
+function quarterOf(o){var m=o.date.getMonth();return o.fy+' Q'+(m>=3?Math.floor((m-3)/3)+1:4);}
+function periodRows(rows,p){if(!p)return [];var t=p.slice(0,2),v=p.slice(2);return rows.filter(function(o){return t==='m:'?o.mkey===v:t==='q:'?quarterOf(o)===v:t==='f:'?o.fy===v:false;});}
+function periodLabel(p){if(!p)return '–';var t=p.slice(0,2),v=p.slice(2);return t==='m:'?monthLabelFromKey(v):t==='q:'?v.replace(/^(\d{4})-(\d{2}) /,'FY $1-$2 '):'FY '+v;}
+SECB.ratios=function(rows){var x=extraRatios(rows),r=firmRatios(rows),lm=maxIso(rows).slice(0,7),pm=(function(){var d=new Date(lm+'-01T00:00:00');d.setMonth(d.getMonth()-1);return iso(d).slice(0,7);})();
+  var a=rows.filter(function(o){return o.mkey===lm;}),b=rows.filter(function(o){return o.mkey===pm;}),ra=a.length?firmRatios(a):null,rb=b.length?firmRatios(b):null;
+  var cmp=function(k,good,fmt){if(!ra||!rb||!isFinite(ra[k])||!isFinite(rb[k]))return '';var d=ra[k]-rb[k],up=d>=0,ok=good>0?up:!up;return '<span class="'+(Math.abs(d)<1e-9?'':ok?'gain':'loss')+'">'+(up?'▲ ':'▼ ')+fmt(Math.abs(d))+' '+esc(monthLabelFromKey(lm))+' vs '+esc(monthLabelFromKey(pm))+'</span>';};
+  var K=function(n,l,v,s,c){return '<div class="kpi"><div class="l"><span class="kn">'+n+'</span> '+l+'</div><div class="v num '+(c||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
+  var html='<div class="card ins-c full"><div class="card-h"><h2>Key ratios</h2><p>'+esc(segLabel())+' · '+r.days+' trading days · arrows compare the last month with the month before.</p></div><div class="ins-k">'+
+    K(1,'Profit factor',fmtR(r.pf),(isFinite(r.pf)&&r.pf>=1?'Profit days bigger than loss days':'Total loss bigger than total profit')+'<br>'+cmp('pf',1,function(v){return v.toFixed(2);}),r.pf>=1?'gain':'loss')+
+    K(6,'Charges ÷ gross P&L',pcS(r.chgG),(isFinite(r.chgG)?'Share of gross profit paid as charges':'Gross P&L is zero or negative')+'<br>'+cmp('chgG',-1,function(v){return v.toFixed(1)+'%';}),isFinite(r.chgG)&&r.chgG>50?'loss':'')+
+    K(3,'Avg win / avg loss',short(r.aw)+' / '+short(Math.abs(r.al)),'Ratio '+fmtR(r.ratio)+' (per trader-day)')+
+    K(5,'Max losing streak',r.ml+' days',r.ml?dmyS(r.mlS)+' → '+dmyS(r.mlE):'No losing day',r.ml>=5?'loss':'')+
+    K(4,'Expectancy',short(r.exp)+' / trader-day','Average result of one trader-day<br>'+cmp('exp',1,short),cls(r.exp))+
+    K(2,'Sharpe ratio',fmtR(r.sharpe),(r.sharpe>=1?'Good (above 1)':r.sharpe>=0?'Low (0 to 1)':'Negative')+' · daily, ×√252',r.sharpe>=1?'gain':r.sharpe<0?'loss':'')+
+    K(7,'Calmar ratio',fmtR(r.calmar),'Yearly return '+pcS(r.ann)+' ÷ max drawdown '+pcS(r.dd),r.calmar>=1?'gain':r.calmar<0?'loss':'')+
+    K(8,'Return on margin',pcS(x.rom),'Net P&L ÷ average margin used ('+short(x.util)+')',cls(x.rom))+
+    K(9,'Underwater days',pcS(x.uw,0),x.uwd+' of '+x.days+' days below the highest point',x.uw>=70?'loss':'')+
+    K(10,'Fund concentration',isFinite(x.conc)?'Top 3: '+pct(x.conc,0):'–',esc(x.top.map(function(t){return t[0];}).join(', ')||'–'),x.conc>=60?'loss':'')+
+    K(11,'Beta vs Nifty 50',fmtR(x.beta),x.bn>=20?'Nifty moves 1% → Minix moves '+fmtR(x.beta)+'% · correlation '+fmtR(x.corr):'Need 20+ days with Nifty data')+'</div></div>';
+  var cols=[{k:'name',l:'Ratio'},{k:'v',l:'Value',t:'r'}],R=[['Profit factor',r.pf],['Charges % of gross P&L',r.chgG],['Average win per trader-day',r.aw],['Average loss per trader-day',r.al],['Win / loss ratio',r.ratio],['Max losing streak (days)',r.ml],['Expectancy per trader-day',r.exp],['Sharpe ratio',r.sharpe],['Return on margin %',x.rom],['Underwater days %',x.uw],['Top 3 fund concentration %',x.conc],['Beta vs Nifty 50',x.beta],['Calmar ratio',r.calmar]].map(function(x){return {name:x[0],v:isFinite(x[1])?x[1]:''};});
+  return {html:html,sheets:[{name:'Key ratios',cols:cols,rows:R}]};};
+
+SECB.cost=function(rows){var fy=uniq(rows.map(function(o){return o.fy;})).sort().pop()||'',fr=rows.filter(function(o){return o.fy===fy;}),lm=maxIso(fr).slice(0,7),y0=+fy.slice(0,4);
+  var done=lm?((+lm.slice(0,4)-y0)*12+(+lm.slice(5,7))-4+1):0,left=Math.max(0,12-done);
+  var P=Array.from(groupBy(fr,function(o){return o.company;}).entries()).map(function(e){var n=netOf(e[1]),mo=uniq(e[1].map(function(o){return o.mkey;})).length||1,avg=n/mo;return {name:e[0],ytd:n,mo:mo,avg:avg,est:n+avg*left};}).sort(function(a,b){return a.name.localeCompare(b.name);});
+  var pt={name:'Total',ytd:sum(P,function(x){return x.ytd;}),avg:sum(P,function(x){return x.avg;}),est:sum(P,function(x){return x.est;}),mo:''};
+  var pc=[{k:'name',l:'Company'},{k:'ytd',l:'FY net P&L so far',t:'money'},{k:'mo',l:'Months traded',t:'r',d:0},{k:'avg',l:'Average per month',t:'money'},{k:'est',l:'FY-end estimate',t:'money'}];
+  var BR=Array.from(groupBy(rows,brokerOf).entries()).map(function(e){var f=capAvg(e[1],GSEG,'fund'),sg=GSEG?[GSEG]:SEGS,brk=sum(e[1],function(o){return sg.reduce(function(a,G){return a+num(o.seg[G].ch['BRK'])+num(o.seg[G].ch['BRK On GST']);},0);}),ch=sum(e[1],function(o){return V(o,GSEG,'chg');});
+    return {name:e[0],fund:f,brk:brk,chg:ch,per:f?brk/f*1e7:0,perAll:f?ch/f*1e7:0};}).filter(function(x){return x.chg||x.brk;}).sort(function(a,b){return a.per-b.per;});
+  if(BR.length)BR[0]._cls='best';
+  var bc=[{k:'name',l:'Broker'},{k:'fund',l:'Avg fund',t:'money'},{k:'brk',l:'Brokerage + GST',t:'money',plain:1,f:function(v){return money(v);}},{k:'per',l:'Brokerage per Rs 1 Cr of fund',t:'money',f:function(v,r){return money(v)+(r._cls?' <span class="gain">(lowest)</span>':'');}},{k:'chg',l:'All charges',t:'money',opt:1,f:function(v){return money(v);}},{k:'perAll',l:'All charges per Rs 1 Cr of fund',t:'money',opt:1,f:function(v){return money(v);}}];
+  var html=sect('FY-end projection','FY '+esc(fy)+' · '+done+' months done, '+left+' left · estimate = FY net so far + average per month × months left.',itab('proj',pc,P,{total:pt}))+
+    sect('Brokerage per Rs 1 Cr of fund','The CSV has no turnover column, so cost is shown per Rs 1 Cr of average fund for each broker.',itab('brkc',bc,BR));
+  return {html:html,sheets:[{name:'FY-end projection',cols:pc,rows:P,total:pt},{name:'Brokerage per 1 Cr fund',cols:bc,rows:BR}]};};
+
+SECB.trends=function(rows){var T=trMetrics(rows).filter(function(t){return t.days.length&&t.fund;}),last=maxIso(rows),c30=last?isoAdd(last,-30):'',c60=last?isoAdd(last,-60):'';
+  var mks=uniq(rows.map(function(o){return o.mkey;})).sort().slice(-2);
+  var R=T.map(function(t){var r={name:t.name};mks.forEach(function(m,i){var l=t.list.filter(function(o){return o.mkey===m;}),f=capAvg(l,GSEG,'fund');r['m'+i]=f?netOf(l)/f*100:NaN;});
+    var a=t.list.filter(function(o){return o.iso>c30;}),b=t.list.filter(function(o){return o.iso>c60&&o.iso<=c30;}),fa=capAvg(a,GSEG,'fund'),fb=capAvg(b,GSEG,'fund');r.l30=fa?netOf(a)/fa*100:NaN;r.p30=fb?netOf(b)/fb*100:NaN;
+    r.tr=!isFinite(r.l30)?'–':!isFinite(r.p30)?'New':r.l30-r.p30>0.25?'▲ Rising':r.l30-r.p30<-0.25?'▼ Falling':'► Flat';return r;}).sort(function(a,b){return wFirst(a,b)||(isFinite(b.l30)?b.l30:-1e9)-(isFinite(a.l30)?a.l30:-1e9);});
+  var cols=[{k:'name',l:'Trader',f:tName}].concat(mks.map(function(m,i){return {k:'m'+i,l:monthLabelFromKey(m)+' ROI',t:'pct',opt:1};}),[{k:'p30',l:'Previous 30 days ROI',t:'pct',opt:1},{k:'l30',l:'Last 30 days ROI',t:'pct'},{k:'tr',l:'Trend',f:function(v){return '<span class="'+(/Rising/.test(v)?'gain':/Falling/.test(v)?'loss':'')+'">'+esc(v)+'</span>';}}]);
+  var BG=T.map(function(t){return {name:t.name,big:t.big,bigL:t.bigL,worst:t.worst,net:t.net};}).sort(function(a,b){return wFirst(a,b)||b.bigL-a.bigL;});
+  var bcol=[{k:'name',l:'Trader',f:tName},{k:'big',l:'Big profit days',t:'r',d:0},{k:'bigL',l:'Big loss days',t:'r',d:0,f:function(v){return v+(v>=5?' 🔴':'');}},{k:'worst',l:'Biggest single-day loss',t:'money'},{k:'net',l:'Net P&L',t:'money',opt:1}];
+  var SM=T.map(function(t){var a=SEGS.map(function(G){return Math.abs(t.segN[G]);}),tot=a.reduce(function(s,x){return s+x;},0)||1,mi=a.indexOf(Math.max.apply(null,a));return {name:t.name,FNO:t.segN.FNO,Cash:t.segN.Cash,MCX:t.segN.MCX,pF:a[0]/tot*100,pC:a[1]/tot*100,pM:a[2]/tot*100,main:SEGNAME[SEGS[mi]]};}).sort(function(a,b){return wFirst(a,b)||a.name.localeCompare(b.name);});
+  var sc=[{k:'name',l:'Trader',f:tName},{k:'FNO',l:'FNO net',t:'money',opt:1},{k:'Cash',l:'Equity net',t:'money',opt:1},{k:'MCX',l:'MCX net',t:'money',opt:1},{k:'pF',l:'FNO share',t:'pct',plain:1,d:0},{k:'pC',l:'Equity share',t:'pct',plain:1,d:0},{k:'pM',l:'MCX share',t:'pct',plain:1,d:0},{k:'main',l:'Main segment'}];
+  var html=sect('Rolling 30-day ROI','ROI of the last 30 days vs the 30 days before it (▲ / ▼ when the change is more than 0.25%).',itab('roll',cols,R))+
+    sect('Big days','A big day = profit or loss of more than 1% of the trader’s average fund in one day.',itab('big',bcol,BG))+
+    sect('Segment mix per trader','Share of each segment in the trader’s P&L (by size, profit or loss).',itab('smix',sc,SM),1);
+  var mk2=uniq(rows.map(function(o){return o.mkey;})).sort().slice(-2),rk=function(m){var l=Array.from(groupBy(rows.filter(function(o){return o.mkey===m;}),function(o){return o.trader;}).entries()).map(function(e){return [e[0],netOf(e[1])];}).filter(function(x){return Math.abs(x[1])>=1;}).sort(function(a,b){return b[1]-a[1];}),o={};l.forEach(function(x,i){o[x[0]]={r:i+1,n:x[1]};});return o;},A=mk2.length>1?rk(mk2[0]):{},B=mk2.length?rk(mk2[mk2.length-1]):{};
+  var RM=Object.keys(B).map(function(n){var a=A[n],b=B[n];return {name:n,pr:a?a.r:NaN,cr:b.r,mv:a?a.r-b.r:NaN,net:b.n};}).sort(function(a,b){return wFirst(a,b)||a.cr-b.cr;});
+  var mvH=function(v){return !isFinite(v)?'<span class="muted">New</span>':v>0?'<span class="gain">▲ '+v+'</span>':v<0?'<span class="loss">▼ '+(-v)+'</span>':'<span class="muted">–</span>';};
+  var rmc=[{k:'name',l:'Trader',f:tName},{k:'pr',l:(mk2.length>1?monthLabelFromKey(mk2[0]):'Previous')+' rank',t:'r',d:0,f:function(v){return isFinite(v)?v:'–';}},{k:'cr',l:(mk2.length?monthLabelFromKey(mk2[mk2.length-1]):'Last')+' rank',t:'r',d:0},{k:'mv',l:'Move',t:'r',f:mvH},{k:'net',l:'Net P&L (last month)',t:'money',opt:1}];
+  var RC=T.map(function(t){var f=t.fund,cum=0,pk=0,pkD=t.days[0],ep=null,eps=[];t.days.forEach(function(d,i){cum+=t.dn[d];if(cum>=pk){if(ep){ep.rec=d;ep.n=i-ep.i;eps.push(ep);ep=null;}pk=cum;pkD=d;}else{if(!ep)ep={peak:pkD,i:t.days.indexOf(pkD),low:cum-pk};else if(cum-pk<ep.low)ep.low=cum-pk;}});
+    if(ep){ep.n=t.days.length-1-ep.i;eps.push(ep);}var big=eps.filter(function(e){return f&&-e.low>=f*0.005;}),last=big[big.length-1],done=big.filter(function(e){return e.rec;});
+    return {name:t.name,fall:last?(last.low/f*100):NaN,peak:last?last.peak:'',rec:last?(last.rec||''):'',days:last?last.n:NaN,open:last&&!last.rec,avg:done.length?mean(done.map(function(e){return e.n;})):NaN};}).filter(function(x){return isFinite(x.fall);}).sort(function(a,b){return wFirst(a,b)||(b.open?1:0)-(a.open?1:0)||b.days-a.days;});
+  var rcc=[{k:'name',l:'Trader',f:tName},{k:'fall',l:'Last fall',t:'pct'},{k:'peak',l:'From peak on',f:function(v){return dmyS(v);}},{k:'rec',l:'Recovered on',f:function(v,r){return r.open?'<span class="loss">Not yet</span>':dmyS(v);}},{k:'days',l:'Trading days',t:'r',d:0,f:function(v,r){return v+(r.open?' (so far)':'');}},{k:'avg',l:'Average recovery (days)',t:'r',d:0,opt:1}];
+  html+=sect('Rank movement',(mk2.length>1?esc(monthLabelFromKey(mk2[0]))+' → '+esc(monthLabelFromKey(mk2[1])):'Only one month in this selection')+' · rank by net P&L in the month.',itab('rmov',rmc,RM))+
+    sect('Recovery days','Last fall of 0.5% of fund or more, and how many trading days it took to get back to the old peak.',itab('recov',rcc,RC));
+  return {html:html,sheets:[{name:'Rolling ROI',cols:cols,rows:R},{name:'Big days',cols:bcol,rows:BG},{name:'Segment mix',cols:sc,rows:SM},{name:'Rank movement',cols:rmc,rows:RM},{name:'Recovery days',cols:rcc,rows:RC.map(function(x){return Object.assign({},x,{peak:dmy(x.peak),rec:x.open?'Not yet':dmy(x.rec)});})}]};};
+
+SECB.patterns=function(rows){var s=stats(rows,GSEG),ds=Object.keys(s.dn).sort(),f=s.fund,W=['Monday','Tuesday','Wednesday','Thursday','Friday'],acc=W.map(function(n){return {name:n,net:0,days:0,pos:0};});
+  ds.forEach(function(d){var w=new Date(d+'T00:00:00').getDay();if(w<1||w>5)return;var a=acc[w-1];a.net+=s.dn[d];a.days++;if(s.dn[d]>0.004)a.pos++;});
+  acc.forEach(function(a){a.win=a.days?a.pos/a.days*100:0;a.avg=a.days?a.net/a.days:0;});var bi=acc.reduce(function(m,a,i){return a.avg>acc[m].avg?i:m;},0),wi=acc.reduce(function(m,a,i){return a.avg<acc[m].avg?i:m;},0);if(ds.length){acc[bi].tag=' (best)';acc[wi].tag=' (worst)';}
+  var dc=[{k:'name',l:'Day',f:function(v,r){return esc(v)+'<span class="muted">'+(r.tag||'')+'</span>';}},{k:'days',l:'Days',t:'r',d:0},{k:'net',l:'Net P&L',t:'money'},{k:'avg',l:'Average per day',t:'money'},{k:'win',l:'Profit days %',t:'pct',plain:1,d:0}];
+  var ex=expirySet(ds),E=[['Expiry day',ds.filter(function(d){return ex[d];})],['Normal day',ds.filter(function(d){return !ex[d];})]].map(function(x){var n=sum(x[1],function(d){return s.dn[d];}),p=x[1].filter(function(d){return s.dn[d]>0.004;}).length;return {name:x[0],days:x[1].length,net:n,avg:x[1].length?n/x[1].length:0,win:x[1].length?p/x[1].length*100:0};});
+  var ec=[{k:'name',l:'Day type'},{k:'days',l:'Days',t:'r',d:0},{k:'net',l:'Net P&L',t:'money'},{k:'avg',l:'Average per day',t:'money'},{k:'win',l:'Profit days %',t:'pct',plain:1,d:0}];
+  var BK=[[-Infinity,-1,'Loss more than 1% of fund'],[-1,-0.5,'Loss 0.5% – 1%'],[-0.5,0,'Loss up to 0.5%'],[0,0.5,'Profit up to 0.5%'],[0.5,1,'Profit 0.5% – 1%'],[1,Infinity,'Profit more than 1% of fund']].map(function(b,i){var l=ds.filter(function(d){var p=f?s.dn[d]/f*100:0;return i<3?(p>=b[0]&&p<b[1]&&s.dn[d]<0):(p>=b[0]&&p<b[1]&&s.dn[d]>=0);});return {name:b[2],days:l.length,net:sum(l,function(d){return s.dn[d];}),i:i};});
+  var mx=Math.max.apply(null,BK.map(function(b){return b.days;}).concat([1]));
+  var bkc=[{k:'name',l:'Daily P&L range'},{k:'days',l:'Days',t:'r',d:0},{k:'net',l:'Net P&L',t:'money'},{k:'i',l:'',f:function(v,r){return '<span class="ibar" style="width:'+(r.days/mx*100).toFixed(1)+'%;background:'+(v<3?'var(--loss)':'var(--gain)')+'"></span>';}}];
+  var html=sect('Day-of-week P&L','Firm net P&L by weekday ('+esc(segLabel())+').',itab('dow',dc,acc))+
+    sect('Expiry day vs normal day','NIFTY weekly expiry: Thursday, and Tuesday from 01-Sep-2025. If expiry was a holiday, the trading day before is used.',itab('exp',ec,E))+
+    sect('P&L distribution','How many days fall in each daily P&L range (as % of average fund '+short(f)+').',itab('dist',bkc,BK),1);
+  var cos=uniq(rows.map(function(o){return o.company;})).sort(),QG=groupBy(rows,quarterOf),Q=Array.from(QG.keys()).sort().map(function(q){var l=QG.get(q),x=stats(l,GSEG),r={name:q.replace(/^(\d{4})-(\d{2}) /,'FY $1-$2 '),net:x.net,fund:x.fund,roi:x.roi,win:x.win};cos.forEach(function(c,i){r['c'+i]=netOf(l.filter(function(o){return o.company===c;}));});return r;});
+  var qt=(function(){var x=stats(rows,GSEG),r={name:'Total',net:x.net,fund:x.fund,roi:x.roi,win:x.win};cos.forEach(function(c,i){r['c'+i]=sum(Q,function(q){return q['c'+i];});});return r;})();
+  var qc=[{k:'name',l:'Quarter'}].concat(cos.map(function(c,i){return {k:'c'+i,l:cxCoShort(c)+' net P&L',t:'money'};}),[{k:'net',l:'Total net P&L',t:'money'},{k:'fund',l:'Avg fund',t:'money',opt:1},{k:'roi',l:'ROI %',t:'pct'},{k:'win',l:'Win %',t:'pct',plain:1}]);
+  var SK=trMetrics(rows).filter(function(t){return t.days.length;}).map(function(t){var mg=groupBy(t.list,function(o){return o.mkey;}),ms=Array.from(mg.keys()).sort(),v=ms.map(function(m){return netOf(mg.get(m));}),cur=0,lon=0,run=0,lonE='';v.forEach(function(x,i){if(x>0.5){run++;if(run>lon){lon=run;lonE=ms[i];}}else run=0;});for(var i=v.length-1;i>=0&&v[i]>0.5;i--)cur++;
+    return {name:t.name,cur:cur,lon:lon,lonE:lonE,pm:v.filter(function(x){return x>0.5;}).length,tm:v.length};}).sort(function(a,b){return wFirst(a,b)||b.cur-a.cur||b.lon-a.lon;});
+  var skc=[{k:'name',l:'Trader',f:tName},{k:'cur',l:'Current streak (months)',t:'r',d:0,f:function(v){return v?'<span class="gain">'+v+'</span>':'0';}},{k:'lon',l:'Longest streak (months)',t:'r',d:0},{k:'lonE',l:'Longest ended',f:function(v){return v?monthLabelFromKey(v):'–';}},{k:'pm',l:'Profit months',t:'r',d:0,opt:1},{k:'tm',l:'Months traded',t:'r',d:0,opt:1}];
+  html+=sect('Quarter-wise summary','FY quarters: Q1 Apr–Jun · Q2 Jul–Sep · Q3 Oct–Dec · Q4 Jan–Mar.',itab('qtr',qc,Q,{total:qt}),1)+sect('Profit-month streak','Months in a row with net profit (current and longest).',itab('strk',skc,SK),1);
+  return {html:html,sheets:[{name:'Day of week',cols:dc,rows:acc},{name:'Expiry vs normal',cols:ec,rows:E},{name:'P&L distribution',cols:bkc.slice(0,3),rows:BK},{name:'Quarter-wise',cols:qc,rows:Q,total:qt},{name:'Profit-month streak',cols:skc,rows:SK.map(function(x){return Object.assign({},x,{lonE:x.lonE?monthLabelFromKey(x.lonE):''});})}]};};
+/* 35: compare two periods */
+SECB.cmp=function(rows){var ms=uniq(rows.map(function(o){return o.mkey;})).sort(),qs=uniq(rows.map(quarterOf)).sort(),fs=uniq(rows.map(function(o){return o.fy;})).sort();
+  var opts=[].concat(ms.slice().reverse().map(function(m){return 'm:'+m;}),qs.slice().reverse().map(function(q){return 'q:'+q;}),fs.slice().reverse().map(function(f){return 'f:'+f;}));
+  if(opts.indexOf(INS.pB)<0)INS.pB=ms.length?'m:'+ms[ms.length-1]:'';if(opts.indexOf(INS.pA)<0)INS.pA=ms.length>1?'m:'+ms[ms.length-2]:INS.pB;
+  var sel=function(k,cur){var grp=function(lab,pre){var l=opts.filter(function(o){return o.slice(0,2)===pre;});return l.length?'<optgroup label="'+lab+'">'+l.map(function(o){return '<option value="'+o+'"'+(o===cur?' selected':'')+'>'+esc(periodLabel(o))+'</option>';}).join('')+'</optgroup>':'';};return '<select class="ins-sel" data-per="'+k+'">'+grp('Month','m:')+grp('Quarter','q:')+grp('Financial year','f:')+'</select>';};
+  var quick='<button type="button" class="btn sm" data-pq="m">Last month vs previous</button> <button type="button" class="btn sm" data-pq="q">Last quarter vs previous</button> <button type="button" class="btn sm" data-pq="f">This FY vs last FY</button>';
+  var ra=periodRows(rows,INS.pA),rb=periodRows(rows,INS.pB),f=function(l){var x=stats(l,GSEG),r=firmRatios(l);return {net:x.net,gross:x.gross,chg:x.chg,fund:x.fund,roi:x.roi,win:x.win,pf:x.pf,dd:r.dd,days:x.days,tr:x.traders,exp:r.exp};},A=f(ra),B=f(rb);
+  var M=[['Net P&L','net',1,money],['Gross P&L','gross',1,money],['Charges','chg',-1,money],['Average fund','fund',0,money],['ROI %','roi',1,function(v){return pct(v);}],['Win %','win',1,function(v){return pct(v,1);}],['Profit factor','pf',1,function(v){return fmtR(v);}],['Max drawdown %','dd',-1,function(v){return pcS(v);}],['Expectancy per trader-day','exp',1,money],['Trading days','days',0,function(v){return v;}],['Active traders','tr',0,function(v){return v;}]];
+  var R=M.map(function(m){var a=A[m[1]],b=B[m[1]],d=(isFinite(a)&&isFinite(b))?b-a:NaN,good=m[2]===0?0:(m[2]>0?d>0:d<0);return {name:m[0],a:a,b:b,d:d,dp:isFinite(d)&&a&&isFinite(a)?d/Math.abs(a)*100:NaN,fmt:m[3],good:good,neu:m[2]===0};});
+  var cols=[{k:'name',l:'Metric'},{k:'a',l:periodLabel(INS.pA),t:'r',f:function(v,r){return r.fmt(v);}},{k:'b',l:periodLabel(INS.pB),t:'r',f:function(v,r){return r.fmt(v);}},{k:'d',l:'Change',t:'r',f:function(v,r){if(!isFinite(v))return '–';var c=r.neu||Math.abs(v)<1e-9?'':r.good?'gain':'loss';return '<span class="'+c+'">'+(v>0?'▲ ':v<0?'▼ ':'')+r.fmt(Math.abs(v))+'</span>';}},{k:'dp',l:'Change %',t:'pct',plain:1}];
+  var html=sect('Compare periods',sel('A',INS.pA)+' vs '+sel('B',INS.pB)+' &nbsp; '+quick+'<br>Filters at the top still apply. 🟢 green = better, red = worse.',itab('cmpp',cols,R),1);
+  return {html:html,sheets:[{name:'Compare periods',cols:[{k:'name',l:'Metric'},{k:'a',l:periodLabel(INS.pA),t:'r'},{k:'b',l:periodLabel(INS.pB),t:'r'},{k:'d',l:'Change',t:'r'},{k:'dp',l:'Change %',t:'pct'}],rows:R}]};};
+/* 36: one trader's report card (from search) */
+SECB.rc=function(rows){var T=trMetrics(rows).filter(function(t){return t.days.length;}),t=T.find(function(x){return x.name===INS.rcT;});
+  return {html:sect('Trader report card','<button type="button" class="btn sm" data-rcpdf>⬇ PDF</button>','<div id="insRC">'+reportCard(t)+'</div>',1),sheets:[]};};
+
+/* ---- Excel (live formulas via XL writer) ---- */
+function insXls(key){var b=INSX.find(function(x){return x[0]===key;}),r=SECB[key](insRows());
+  var sheets=r.sheets.map(function(sh){var cols=sh.cols.filter(function(c){return c.l;}).map(function(c){return {key:c.k,label:c.l,type:c.t==='money'?'money':c.t==='pct'?'pct':c.t==='r'?'ratio':'text'};});
+    var rr=sh.rows.map(function(x){return {lvl:0,kind:'n',v:cols.map(function(c){var v=x[c.key];if(c.key==='date')return dmy(v);return (typeof v==='number'&&!isFinite(v))?'':v;})};});
+    if(sh.total)rr.push({lvl:0,kind:'t',v:cols.map(function(c){var v=sh.total[c.key];return (typeof v==='number'&&!isFinite(v))?'':v;})});
+    cols.forEach(function(c){if(c.type==='ratio'||c.type==='pct')c.agg='none';});
+    return {name:sh.name,title:'Minix – '+b[3]+' – '+sh.name,notes:[filterLabel(),'Exported '+new Date().toLocaleString('en-IN')],columns:cols,rows:rr,xo:XO};});
+  try{XL.save(sheets,rptFile(b[3]));showMessage('Downloaded '+b[3]+'.');}catch(e){console.error(e);showMessage('Could not create the Excel file: '+e.message,true);}}
+
+/* ---- strip + panels ---- */
+function insHost(){var h=$('mxIns');if(h)return h;h=D.createElement('div');h.id='mxIns';h.innerHTML='<div class="ins-strip" id="mxInsStrip"></div><div id="mxInsBody"></div>';var f=$('mxFilters');f.parentNode.insertBefore(h,f.nextSibling);return h;}
+function insDraw(){if((page==='overview'||page==='charts')&&!INS.sum&&!Object.keys(INS.open).length&&INS.back){INS.back=false;INS.sum=true;}var h=insHost(),show=(page==='overview'||page==='charts')&&(INS.sum||Object.keys(INS.open).length>0);h.style.display=show?'':'none';if(!show)return;
+  var rows=insRows(),red=0;try{red=riskRed(rows);}catch(e){}
+  var anyOpen=Object.keys(INS.open).length>0||INS.sum;
+  $('mxInsStrip').innerHTML=INSB.map(function(b){return '<button type="button" class="ins-b'+(INS.open[b[0]]?' on':'')+'" data-ins="'+b[0]+'" title="'+esc(b[3])+'">'+b[1]+' '+b[2]+(b[0]==='risk'&&red?' <b class="ins-n">'+red+'</b>':'')+'</button>';}).join('')+'<span class="ins-sep"></span><span class="ins-srch">🔍 <input id="insQ" list="insQL" placeholder="Search trader…" autocomplete="off"><datalist id="insQL">'+uniq(rows.map(function(o){return o.trader;})).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist></span><span class="ins-sp"></span><a href="javascript:void 0" data-insall="1">Open all</a><span class="muted">·</span><a href="javascript:void 0" data-insall="0">✕ Close all</a>';
+  (function(){var q=$('insQ');if(!q)return;var go=function(){var v=q.value.trim(),names=uniq(rows.map(function(o){return o.trader;})),hit=names.find(function(n){return n.toLowerCase()===v.toLowerCase();})||(v.length>=2?names.filter(function(n){return n.toLowerCase().indexOf(v.toLowerCase())>=0;}):[]).slice(0,1)[0];if(!hit){showMessage('No trader found for “'+v+'”',true);return;}INS.rcT=hit;INS.open={rc:1};INS.sum=false;INS.back=true;insDraw();insHeader();window.scrollTo(0,0);};q.onchange=function(){if(q.value.trim())go();};q.onkeydown=function(e){if(e.key==='Enter'&&q.value.trim()){e.preventDefault();go();}};})();
+  $('mxInsStrip').querySelectorAll('[data-ins]').forEach(function(b){b.onclick=function(){var k=b.dataset.ins,was=!!INS.open[k];INS.open={};INS.back=false;INS.sum=was;if(!was)INS.open[k]=1;insDraw();insHeader();window.scrollTo(0,0);};});
+  $('mxInsStrip').querySelectorAll('[data-insall]').forEach(function(a){a.onclick=function(){INS.open={};INS.back=false;INS.sum=a.dataset.insall!=='1';if(a.dataset.insall==='1')INSB.forEach(function(b){INS.open[b[0]]=1;});insDraw();insHeader();window.scrollTo(0,0);};});
+  var body=$('mxInsBody'),html='';
+  if(INS.sum){body.innerHTML=insSummary(rows);body.querySelectorAll('[data-iso]').forEach(function(c){c.onclick=function(){INS.sum=false;INS.back=true;INS.open={};INS.open[c.dataset.iso]=1;insDraw();insHeader();window.scrollTo(0,0);};});return;}
+  INSX.forEach(function(b){if(!INS.open[b[0]])return;var r;try{r=SECB[b[0]](rows);}catch(e){console.error(e);r={html:'<div class="empty">Could not build this section: '+esc(e.message)+'</div>'};}
+    html+='<div class="ins-p" id="insP-'+b[0]+'"><div class="ins-ph"><h3>'+b[1]+' '+esc(b[3])+'</h3><span class="muted">'+esc(filterLabel())+'</span><span class="sp"></span>'+(INS.back?'<button type="button" class="btn sm" data-iback>← Back to Insights</button>':'')+(b[0]==='rc'?'':'<button type="button" class="btn sm" data-ix="'+b[0]+'">⬇ Excel</button>')+'<button type="button" class="btn sm" data-ic="'+b[0]+'">✕ Close</button></div><div class="ins-g">'+r.html+'</div></div>';});
+  body.innerHTML=html;
+  body.querySelectorAll('[data-iback]').forEach(function(x){x.onclick=function(){INS.open={};INS.back=false;INS.sum=true;insDraw();insHeader();window.scrollTo(0,0);};});
+  body.querySelectorAll('[data-ix]').forEach(function(x){x.onclick=function(){insXls(x.dataset.ix);};});
+  body.querySelectorAll('[data-ic]').forEach(function(x){x.onclick=function(){delete INS.open[x.dataset.ic];if(!Object.keys(INS.open).length){INS.back=false;INS.sum=true;}insDraw();insHeader();};});
+  body.querySelectorAll('[data-cmp]').forEach(function(s){s.onchange=function(){INS['cmp'+s.dataset.cmp]=s.value;insDraw();};});
+  body.querySelectorAll('[data-bfy]').forEach(function(s){s.onchange=function(){INS.bFy=s.value;insDraw();};});
+  body.querySelectorAll('[data-bco]').forEach(function(s){s.onchange=function(){INS.bCo=s.value;insDraw();};});
+  body.querySelectorAll('[data-per]').forEach(function(s){s.onchange=function(){INS['p'+s.dataset.per]=s.value;insDraw();};});
+  body.querySelectorAll('[data-pq]').forEach(function(b){b.onclick=function(){var t=b.dataset.pq,l=t==='m'?uniq(rows.map(function(o){return o.mkey;})).sort():t==='q'?uniq(rows.map(quarterOf)).sort():uniq(rows.map(function(o){return o.fy;})).sort();if(l.length<2){showMessage('Need two periods in this selection.',true);return;}INS.pA=t+':'+l[l.length-2];INS.pB=t+':'+l[l.length-1];insDraw();};});
+  body.querySelectorAll('[data-rct]').forEach(function(s){s.onchange=function(){INS.rcT=s.value;insDraw();};});
+  body.querySelectorAll('[data-bedit]').forEach(function(b){b.onclick=function(){INS.edit=!INS.edit;insDraw();};});
+  body.querySelectorAll('[data-rcpdf]').forEach(function(b){b.onclick=function(){var c=$('insRC');if(c)printHtml('Trader report card – '+INS.rcT,c.innerHTML);};});
+  var ed=body.querySelector('.bud-ed');if(ed){
+    var tot=function(tr){var t=0;tr.querySelectorAll('.bud-in').forEach(function(i){t+=num(i.value);});tr.querySelector('.bud-t').textContent=money(t);};
+    ed.querySelectorAll('.bud-in').forEach(function(i){i.oninput=function(){tot(i.closest('tr'));};i.onpaste=function(e){var t=(e.clipboardData||window.clipboardData).getData('text');var p=t.split(/[\t\n,]+/).map(function(x){return x.trim();}).filter(function(x){return x!=='';});if(p.length<2)return;e.preventDefault();var ins=Array.from(i.closest('tr').querySelectorAll('.bud-in')),st=ins.indexOf(i);p.forEach(function(v,k){if(ins[st+k])ins[st+k].value=num(v)||'';});tot(i.closest('tr'));};});
+    ed.querySelector('[data-bclr]').onclick=function(){ed.querySelectorAll('.bud-in').forEach(function(i){i.value='';});ed.querySelectorAll('tr[data-co]').forEach(tot);};
+    ed.querySelector('[data-bsave]').onclick=async function(){var all=budgetData(),fy=INS.bFy,o={};ed.querySelectorAll('tr[data-co]').forEach(function(tr){var m={};tr.querySelectorAll('.bud-in').forEach(function(i){var v=num(i.value);if(v)m[i.dataset.mk]=v;});if(Object.keys(m).length)o[tr.dataset.co]=m;});
+      all[fy]=o;try{await saveSettings([{key:'Config|BUDGET',kind:'Config',name:'BUDGET',note:JSON.stringify(all)}]);INS.edit=false;insDraw();}catch(e){showMessage('Budget not saved: '+(e.message||e),true);}};}
+  itabBind(body);
+}
+function printHtml(title,inner,extra){var w=window.open('','_blank');if(!w){showMessage('Allow pop-ups to download the PDF.',true);return null;}
+  var css='body{font-family:Inter,Segoe UI,Arial,sans-serif;margin:18px;color:#111;font-size:12px}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:14px 0 6px}h3{font-size:15px;margin:18px 0 6px;border-bottom:2px solid #1F3A5F;padding-bottom:3px}p{margin:0 0 8px;color:#555}table{border-collapse:collapse;width:100%;margin-bottom:8px}th,td{border:1px solid #ccd3dd;padding:4px 6px;text-align:left}th{background:#eef2f7}td.n,th.n{text-align:right}.gain{color:#15803d}.loss{color:#b91c1c}.muted{color:#666}.kpi{display:inline-block;border:1px solid #ccd3dd;border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;min-width:120px;vertical-align:top}.kpi .l{font-size:11px;color:#555}.kpi .v{font-size:15px;font-weight:700}.kpi .s{font-size:10.5px;color:#666}.itab-tools,button,select,.mxstar,.av{display:none!important}.who{display:inline}.grade{font-weight:700}.ibar{display:inline-block;height:10px;border-radius:3px}.rc-m span{display:inline-block;margin:0 10px 4px 0}.card{break-inside:avoid;margin-bottom:10px}img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin:4px 0;break-inside:avoid}';
+  w.document.write('<html><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+css+'</style></head><body><h1>'+esc(title)+'</h1><p>'+esc(filterLabel())+' · '+new Date().toLocaleString('en-IN')+'</p>'+inner+(extra||'')+'</body></html>');w.document.close();
+  if(!extra||extra.indexOf('id="pk-img"')<0)setTimeout(function(){w.focus();w.print();},500);return w;}
+
+/* ---- Monthly Pack ---- */
+MX.pack=function(){var opts=[['home','Dashboard summary (key numbers)']].concat(INSB.map(function(b){return [b[0],b[1]+' '+b[3]];})).concat([['pics','Charts and cards on the current page (as pictures)']]);
+  $('mxModalBox').innerHTML='<div class="card-h"><h2>📄 Monthly Pack</h2><div class="tools"><button type="button" class="btn sm" onclick="MX.closeModal()">✕</button></div></div><p class="muted">Pick what goes into one PDF. Filters at the top apply ('+esc(filterLabel())+').</p><div class="pk-l">'+opts.map(function(o){return '<label class="lvl"><input type="checkbox" value="'+o[0]+'" checked> '+esc(o[1])+'</label>';}).join('')+'</div><div class="bud-act"><button type="button" class="btn sm" data-pa="1">Select all</button><button type="button" class="btn sm" data-pa="0">✕ Clear</button><span class="sp"></span><button type="button" class="btn sm primary" id="pkGo">Generate PDF</button></div>';
+  $('mxModal').classList.add('on');var box=$('mxModalBox');
+  box.querySelectorAll('[data-pa]').forEach(function(b){b.onclick=function(){box.querySelectorAll('.pk-l input').forEach(function(i){i.checked=b.dataset.pa==='1';});};});
+  $('pkGo').onclick=function(){var sel={};box.querySelectorAll('.pk-l input:checked').forEach(function(i){sel[i.value]=1;});if(!Object.keys(sel).length){showMessage('Tick at least one item.',true);return;}MX.closeModal();
+    var rows=insRows(),out='';
+    if(sel.home){var s=stats(rows,GSEG),fi=fundInfo(rows,GSEG),r=firmRatios(rows);out+='<h3>Dashboard summary</h3><table><tr><th>Total fund</th><th>Average fund</th><th>Gross P&amp;L</th><th>Charges</th><th>Net P&amp;L</th><th>ROI on fund</th><th>Win rate</th><th>Profit factor</th><th>Max drawdown</th><th>Trading days</th></tr><tr><td class="n">'+money(fi.total)+'</td><td class="n">'+money(s.fund)+'</td><td class="n">'+money(s.gross)+'</td><td class="n">'+money(s.chg)+'</td><td class="n">'+money(s.net)+'</td><td class="n">'+pct(s.roi)+'</td><td class="n">'+pct(s.win,1)+'</td><td class="n">'+fmtR(r.pf)+'</td><td class="n">'+pcS(r.dd)+'</td><td class="n">'+s.days+'</td></tr></table>';
+      out+='<table><tr><th>Company</th><th class="n">Average fund</th><th class="n">Net P&amp;L</th><th class="n">ROI</th><th class="n">Win rate</th></tr>'+Array.from(groupBy(rows,function(o){return o.company;}).entries()).map(function(e){var x=stats(e[1],GSEG);return '<tr><td>'+esc(e[0])+'</td><td class="n">'+money(x.fund)+'</td><td class="n">'+money(x.net)+'</td><td class="n">'+pct(x.roi)+'</td><td class="n">'+pct(x.win,1)+'</td></tr>';}).join('')+'</table>';}
+    INSB.forEach(function(b){if(!sel[b[0]])return;try{var keep=INS.edit;INS.edit=false;var h=SECB[b[0]](rows).html;INS.edit=keep;out+='<h3>'+b[1]+' '+esc(b[3])+'</h3>'+h;}catch(e){}});
+    if(!sel.pics){printHtml('Minix monthly pack',out);return;}
+    var w=printHtml('Minix monthly pack',out,'<h3>Charts and cards</h3><div id="pk-img">Preparing pictures…</div>');if(!w)return;
+    var cards=Array.from(D.querySelectorAll('.page.on .card')).filter(function(c){return c.offsetParent!==null&&c.querySelector('svg.mxc,svg');}),imgs=[],i=0;
+    var next=function(){if(i>=cards.length){var g=w.document.getElementById('pk-img');if(g)g.innerHTML=imgs.join('')||'No charts on this page.';setTimeout(function(){w.focus();w.print();},600);return;}cardCanvas(cards[i++],function(c){if(c)imgs.push('<img src="'+c.toDataURL('image/png')+'">');next();});};next();};
+};
+
+/* ---- Charts tab: sub-tabs + new charts ---- */
+var CHT=[['all','All','📊 All Charts'],['perf','Performance','💹 Performance Charts'],['tr','Traders','👥 Trader Charts'],['risk','Risk','🛡 Risk Charts'],['chg','Charges','🧾 Charges Charts']];
+function chCat(t){t=String(t).toLowerCase();if(/charge|brokerage/.test(t))return 'chg';if(/drawdown|risk|correlation|spread|utiliz|loss day|profit day/.test(t))return 'risk';if(/trader|win rate|active|distribution|segment mix|roi trend|portfolio|profit vs loss/.test(t))return 'tr';return 'perf';}
+function insCharts(el,rows){rows=rows.filter(function(o){return okTrader(o.trader);});
+  var wrap=el.querySelector('.cx-wrap');if(!wrap)return;
+  wrap.insertAdjacentHTML('beforeend','<h3 class="cx-sec">New charts</h3><div class="ovg cxg" id="cxg-n"></div>');var g=$('cxg-n'),T=trMetrics(rows),S=GSEG,st=stats(rows,S);
+  var NC=[
+    ['ncProj','FY-End P&L Projection',6,function(h){var fy=uniq(rows.map(function(o){return o.fy;})).sort().pop()||'',fr=rows.filter(function(o){return o.fy===fy;}),y0=+fy.slice(0,4),ms=[],c=0,last=maxIso(fr).slice(0,7);for(var i=0;i<12;i++){var m=(3+i)%12,y=y0+(i>=9?1:0);ms.push(y+'-'+pad(m+1));}
+      var mon={};fr.forEach(function(o){mon[o.mkey]=(mon[o.mkey]||0)+V(o,S,'net');});var done=ms.filter(function(m){return m<=last;}),tot=sum(done,function(m){return mon[m]||0;}),avg=done.length?tot/done.length:0,a=[],e=[];
+      col3d(h,ms.map(function(m){var fut=m>last;c+=fut?avg:(mon[m]||0);return {label:monthLabelFromKey(m),value:Math.round(c),color:fut?'var(--warn)':'var(--accent)',tip:monthLabelFromKey(m)+(fut?' (estimate)':' (actual)')+'\nCumulative: '+money(c)};}),{h:250});h.insertAdjacentHTML('beforeend','<div class="muted ins-note">Blue = actual cumulative net P&L · Orange = estimate (average month × months left)</div>');}],
+    ['ncBud','Budget vs Actual Trend',6,function(h){var fy=INS.bFy||uniq(rows.map(function(o){return o.fy;})).sort().pop()||'',BD=budgetData()[fy]||{},y0=+String(fy).slice(0,4),ms=[];for(var i=0;i<12;i++){var m=(3+i)%12,y=y0+(i>=9?1:0);ms.push(y+'-'+pad(m+1));}
+      var last=maxIso(rows.filter(function(o){return o.fy===fy;})).slice(0,7),mon={};rows.forEach(function(o){if(o.fy===fy)mon[o.mkey]=(mon[o.mkey]||0)+V(o,S,'net');});var cb=0,ca=0,b=[],a=[],any=false;
+      ms.forEach(function(m){var bv=Object.keys(BD).reduce(function(s,co){return s+num((BD[co]||{})[m]);},0);if(bv)any=true;cb+=bv;b.push(Math.round(cb));if(m<=last){ca+=mon[m]||0;a.push(Math.round(ca));}else a.push(null);});
+      if(!any){h.innerHTML='<div class="empty">No budget entered for FY '+esc(fy)+' yet (Budget button above).</div>';return;}grp3d(h,ms.map(monthLabelFromKey),[{name:'Budget (cumulative)',color:'var(--warn)',values:b},{name:'Actual (cumulative)',color:'var(--accent)',values:a.map(function(x){return x==null?0:x;})}],{fmt:short});}],
+    ['ncRoll','30-Day ROI Trend',6,function(h){var last=maxIso(rows),c30=last?isoAdd(last,-30):'';col3d(h,T.filter(function(t){return t.fund;}).map(function(t){var l=t.list.filter(function(o){return o.iso>c30;}),f=capAvg(l,S,'fund');return {label:t.name,value:f?+(netOf(l)/f*100).toFixed(2):0};}).filter(function(x){return x.value;}).sort(function(a,b){return b.value-a.value;}).slice(0,20),{h:250,vfmt:cxPctF});}],
+    ['ncMix','Segment Mix by Trader',6,function(h){var L=T.filter(function(t){return t.days.length;}).sort(function(a,b){return Math.abs(b.net)-Math.abs(a.net);}).slice(0,12),sh=function(t,G){var a=SEGS.map(function(x){return Math.abs(t.segN[x]);}),tot=a.reduce(function(s,x){return s+x;},0)||1;return +(Math.abs(t.segN[G])/tot*100).toFixed(1);};
+      stack3d(h,L.map(function(t){return t.name;}),[{name:'FNO',color:'var(--fno)',values:L.map(function(t){return sh(t,'FNO');})},{name:'Equity',color:'var(--cash)',values:L.map(function(t){return sh(t,'Cash');})},{name:'MCX',color:'var(--mcx)',values:L.map(function(t){return sh(t,'MCX');})}],{fmt:function(v){return Math.round(v)+'%';}});}],
+    ['ncSpr','Daily P&L Spread',6,function(h){var ds=Object.keys(st.dn),f=st.fund,E=[[-Infinity,-1,'< -1%'],[-1,-0.5,'-1% to -0.5%'],[-0.5,0,'-0.5% to 0'],[0,0.5,'0 to 0.5%'],[0.5,1,'0.5% to 1%'],[1,Infinity,'> 1%']];
+      col3d(h,E.map(function(e,i){var c=ds.filter(function(d){var p=f?st.dn[d]/f*100:0;return i<3?(p>=e[0]&&p<e[1]&&st.dn[d]<0):(p>=e[0]&&p<e[1]&&st.dn[d]>=0);}).length;return {label:e[2],value:c,color:i<3?'var(--loss)':'var(--gain)',tip:e[2]+' of fund\n'+c+' days'};}),{h:240,vfmt:cxInt});}],
+    ['ncRisk','Risk Status Overview',6,function(h){var L=T.filter(function(t){return t.fund&&t.days.length;});col3d(h,[['Red','var(--loss)'],['Amber','var(--warn)'],['Green','var(--gain)']].map(function(z){return {label:z[0],value:L.filter(function(t){return t.status===z[0];}).length,color:z[1]};}),{h:240,vfmt:cxInt});}],
+    ['ncCor','Trader Correlation Map',6,function(h){var r=SECB.risk(rows).html,m=r.indexOf('<table class="tbl corr"'),e=r.indexOf('</table>',m);h.innerHTML=m>=0?'<div class="itab-w">'+r.slice(m,e+8)+'</div>':'<div class="empty">Not enough data</div>';}],
+    ['ncBrk','Brokerage per Rs 1 Cr of fund',6,function(h){col3d(h,Array.from(groupBy(rows,brokerOf).entries()).map(function(e){var f=capAvg(e[1],S,'fund'),sg=S?[S]:SEGS,b=sum(e[1],function(o){return sg.reduce(function(a,G){return a+num(o.seg[G].ch['BRK'])+num(o.seg[G].ch['BRK On GST']);},0);});return {label:e[0],value:f?Math.round(b/f*1e7):0,color:'var(--accent)'};}).filter(function(x){return x.value;}).sort(function(a,b){return a.value-b.value;}),{h:240,vfmt:cxInt});}]];
+  NC.forEach(function(c){g.insertAdjacentHTML('beforeend','<div class="card sp'+c[2]+'" data-new="1"><div class="card-h"><h2>'+esc(c[1])+' <span class="nbadge">NEW</span></h2></div><div class="chart" id="'+c[0]+'"></div></div>');});
+  NC.forEach(function(c){try{c[3]($(c[0]));}catch(e){console.error(e);$(c[0]).innerHTML='<div class="empty">Could not draw this chart</div>';}});
+  var apply=function(){
+    wrap.querySelectorAll('.cxg>.card').forEach(function(c){var t=(c.querySelector('.card-h h2')||{}).textContent||'';c.style.display=(INS.chTab==='all'||chCat(t)===INS.chTab)?'':'none';});
+    wrap.querySelectorAll('.cxg').forEach(function(gd){var any=Array.from(gd.children).some(function(c){return c.style.display!=='none';}),hd=gd.previousElementSibling;gd.style.display=any?'':'none';if(hd&&hd.classList.contains('cx-sec'))hd.style.display=any?'':'none';});};
+  INS.chTab='all';apply();
+}
+var _rCharts=R.charts;R.charts=function(el,rows){_rCharts(el,rows);try{insCharts(el,rows);}catch(e){console.error(e);}};
+
+/* ---- KPI values: shrink font, then switch to Cr / L, never cut ---- */
+function fitKpis(){D.querySelectorAll('.page.on .kpi .v, #mxInsBody .kpi .v').forEach(function(v){if(v.dataset.fitDone)return;v.style.fontSize='';var fs=parseFloat(getComputedStyle(v).fontSize)||16,n=0;
+  while(v.scrollWidth>v.clientWidth+1&&fs>12&&n<10){fs-=1;v.style.fontSize=fs+'px';n++;}
+  if(v.scrollWidth>v.clientWidth+1){var t=v.textContent.trim(),m=t.match(/^(-?)[\d,]+(\.\d+)?$/);if(m){var x=num(t),a=Math.abs(x),s=x<0?'-':'';v.title=t;v.textContent=s+(a>=1e7?trimDec(a/1e7)+' Cr':a>=1e5?trimDec(a/1e5)+' L':Math.round(a).toLocaleString('en-IN'));}}v.dataset.fitDone='1';});}
+
+/* ---- header: Charts tab, Data as of ---- */
+function insHeader(){var cb=$('hbCharts');
+  var c=$('hbCsv');if(c){var hist=cfgGet('UPLOAD_HISTORY',[])||[],ht=(Array.isArray(hist)?hist:[]).filter(function(h){return /^Trader/.test(String(h.file||''));})[0],di=cfgGet('DATA_INFO',null),u=ht?{at:ht.at,by:ht.by,name:ht.name,rows:ht.rows}:di&&di.at?{at:di.at,rows:di.rows}:cfgGet('LAST_UPLOAD',null),at=u&&u.at?new Date(u.at):null;c.innerHTML='<small>CSV uploaded</small><b>'+(at&&!isNaN(at)?dShort(iso(at))+' '+at.toTimeString().slice(0,5):'–')+'</b>';c.title=at&&!isNaN(at)?'Trader CSV uploaded '+at.toLocaleString('en-IN')+(u.by?' · by '+u.by:'')+(u.name?' · '+u.name:'')+' · '+(u.rows||ALL.length).toLocaleString('en-IN')+' rows':'Upload time is saved the next time Admin uploads a CSV from Admin Entry';}
+  var only=(page==='overview'||page==='charts')&&(Object.keys(INS.open).length>0||INS.sum);D.body.classList.toggle('ins-only',only);var hh=$('hbHome');if(hh)hh.classList.toggle('on',page==='overview'&&!only);if(cb)cb.classList.toggle('on',page==='charts'&&!only);var hi=$('hbIns');if(hi)hi.classList.toggle('on',only);}
+/* CSV upload time: when Admin's dashboard first sees new data (after an upload from Admin Entry), save the time and user. */
+var UPSIG='';
+function trackUpload(){if(!ALL.length||!isPrivileged()||!window.MINIX_SB)return;if((cfgGet('UPLOAD_HISTORY',[])||[]).length||cfgGet('DATA_INFO',null))return;var sig=ALL.length+'|'+maxIso(ALL)+'|'+Math.round(sum(ALL,function(o){return o.net;}));
+  var cur=cfgGet('LAST_UPLOAD',null);if(cur&&cur.sig===sig)return;var u=loginUser()||{},rec={key:'Config|LAST_UPLOAD',kind:'Config',name:'LAST_UPLOAD',note:JSON.stringify({sig:sig,at:new Date().toISOString(),by:u.username||'',rows:ALL.length}),updated_by:u.username||'',updated_at:new Date().toISOString()};
+  SETTINGS[rec.key]=Object.assign(SETTINGS[rec.key]||{},rec);insHeader();
+  try{window.MINIX_SB.from('minix_trader_settings').upsert([rec],{onConflict:'key'}).then(function(){},function(){});}catch(e){}try{dualSave([rec]);}catch(e){}}
+MX.ins=function(){INS.open={};INS.back=false;INS.sum=true;if(page!=='overview'&&page!=='charts'){_go('overview');}else{insDraw();insHeader();}window.scrollTo(0,0);};
+function sumCard(k,lvl,lines){var b=INSX.find(function(x){return x[0]===k;});return '<div class="is-card lv-'+lvl+'" data-iso="'+k+'"><div class="is-h">'+b[1]+' '+esc(b[3])+'</div>'+lines.map(function(l){return '<div class="is-r"><span>'+l[0]+'</span><b class="'+(l[2]||'')+'">'+l[1]+'</b></div>';}).join('')+'<div class="is-o">Open →</div></div>';}
+function insSummary(rows){var T=trMetrics(rows).filter(function(t){return t.days.length;}),TF=T.filter(function(t){return t.fund;}),cnt=function(st){return TF.filter(function(t){return t.status===st;}).length;},lm=maxIso(rows).slice(0,7);
+  var R=cnt('Red'),A=cnt('Amber'),G=cnt('Green'),brM=0;TF.forEach(function(t){brM+=t.breaches.filter(function(b){return b.date.slice(0,7)===lm;}).length;});
+  var hc=0;try{var C=TF.slice(0,8);}catch(e){}
+  var gc={A:0,B:0,C:0,D:0};TF.forEach(function(t){if(gc[t.grade]!=null)gc[t.grade]++;});var best=TF.slice().sort(function(a,b){return b.score-a.score;})[0];
+  var fy=uniq(rows.map(function(o){return o.fy;})).sort().pop()||'',BD=budgetData()[fy]||{},last=maxIso(rows.filter(function(o){return o.fy===fy;})).slice(0,7),bud=0;Object.keys(BD).forEach(function(co){Object.keys(BD[co]||{}).forEach(function(mk){if(mk<=last)bud+=num(BD[co][mk]);});});
+  var act=sum(rows.filter(function(o){return o.fy===fy;}),function(o){return V(o,GSEG,'net');}),ach=bud?act/bud*100:NaN;
+  var xr=extraRatios(rows),mL=uniq(rows.map(function(o){return o.mkey;})).sort(),cmpN=(function(){var a=mL.length>1?mL[mL.length-2]:'',b=mL[mL.length-1]||'',na=netOf(rows.filter(function(o){return o.mkey===a;})),nb=netOf(rows.filter(function(o){return o.mkey===b;}));return {la:a?monthLabelFromKey(a):'–',lb:b?monthLabelFromKey(b):'–',a:na,b:nb,d:nb-na};})();
+  var r=firmRatios(rows),cs=SECB.cost(rows).sheets,pj=cs[0].total||{},br=(cs[1].rows||[])[0];
+  var last30=maxIso(rows),c30=last30?isoAdd(last30,-30):'',c60=last30?isoAdd(last30,-60):'',up=0,dn=0,bigL=0;TF.forEach(function(t){var a=t.list.filter(function(o){return o.iso>c30;}),b=t.list.filter(function(o){return o.iso>c60&&o.iso<=c30;}),fa=capAvg(a,GSEG,'fund'),fb=capAvg(b,GSEG,'fund');if(fa&&fb){var d=netOf(a)/fa*100-netOf(b)/fb*100;if(d>0.25)up++;else if(d<-0.25)dn++;}bigL+=t.bigL;});
+  var st=stats(rows,GSEG),W=['Monday','Tuesday','Wednesday','Thursday','Friday'],wd=[0,0,0,0,0],wn=[0,0,0,0,0];Object.keys(st.dn).forEach(function(d){var w=new Date(d+'T00:00:00').getDay();if(w>=1&&w<=5){wd[w-1]+=st.dn[d];wn[w-1]++;}});var av=wd.map(function(v,i){return wn[i]?v/wn[i]:0;}),bi=av.indexOf(Math.max.apply(null,av)),wi=av.indexOf(Math.min.apply(null,av));
+  var ex=expirySet(Object.keys(st.dn)),exd=Object.keys(ex),exw=exd.length?exd.filter(function(d){return st.dn[d]>0.004;}).length/exd.length*100:NaN;
+  var html='<div class="is-top"><h3>💡 Insights</h3><span class="muted">'+esc(filterLabel())+'</span></div><div class="is-g">'+
+    sumCard('risk',R?'r':A?'a':'g',[['🔴 Red · 🟠 Amber · 🟢 Green',R+' · '+A+' · '+G,R?'loss':''],['Loss-limit breaches in '+(lm?monthLabelFromKey(lm):'–'),brM,brM?'loss':''],['Traders checked',TF.length]])+
+    sumCard('score',gc.D?'a':'g',[['Best trader',best?esc(best.name)+' ('+best.grade+')':'–','gain'],['Grade A · B',gc.A+' · '+gc.B],['Grade C · D',gc.C+' · '+gc.D,gc.D?'loss':'']])+
+    sumCard('budget',!isFinite(ach)?'n':ach>=100?'g':ach>=90?'a':'r',[['FY '+esc(fy)+' achieved',isFinite(ach)?pct(ach,0):'No budget yet',isFinite(ach)?(ach>=100?'gain':'loss'):''],['Budget (to date)',bud?short(bud):'–'],['Actual net P&L',short(act),cls(act)]])+
+    sumCard('ratios',r.pf>=1?'g':'a',[['Profit factor',fmtR(r.pf),r.pf>=1?'gain':'loss'],['Sharpe ratio',fmtR(r.sharpe)],['Return on margin',pcS(xr.rom),cls(xr.rom)],['Top 3 fund share',isFinite(xr.conc)?pct(xr.conc,0):'–',xr.conc>=60?'loss':'']])+
+    sumCard('cost','n',[['FY-end estimate',short(pj.est||0),cls(pj.est||0)],['Lowest brokerage',br?esc(br.name):'–'],['Per Rs 1 Cr fund',br?money(br.per):'–']])+
+    sumCard('trends',dn>up?'a':'g',[['▲ Rising',up,'gain'],['▼ Falling',dn,dn?'loss':''],['Big loss days (all traders)',bigL]])+
+    sumCard('patterns','n',[['Best weekday',st.days?W[bi]:'–','gain'],['Worst weekday',st.days?W[wi]:'–','loss'],['Expiry day profit days',pcS(exw,0)]])+
+    sumCard('cmp',cmpN.d>=0?'g':'a',[[esc(cmpN.lb)+' net P&L',short(cmpN.b),cls(cmpN.b)],[esc(cmpN.la)+' net P&L',short(cmpN.a),cls(cmpN.a)],['Change',(cmpN.d>=0?'▲ ':'▼ ')+short(Math.abs(cmpN.d)),cmpN.d>=0?'gain':'loss']])+'</div>';
+  return html;}
+
+var _render=render;render=function(){_render();try{trackUpload();insHeader();insDraw();setTimeout(fitKpis,30);}catch(e){console.error(e);}};
+
+var _go=MX.go;MX.go=function(p,o){INS.open={};INS.sum=false;INS.back=false;_go(p,o);};
+
+MX.starH=starH;window.MX_W=WATCH;
 
 function start(){
   var h=location.hash.slice(1);if(PAGES.some(function(p){return p.id===h;}))page=h;
